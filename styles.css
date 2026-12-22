@@ -2469,3 +2469,82 @@ p, li, h1, h2, h3, h4 { overflow-wrap: break-word; }
 @media (max-width: 640px) {
   .pillar__grid.pillar__grid--four { grid-template-columns: 1fr; }
 }
+
+/* ---------- Homepage About: The Founder + Inside CANYO as one unified 2-column editorial block ---------- */
+.about__duo {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+}
+.about__duo-col {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 36px 36px 34px; min-width: 0;
+}
+.about__duo-col + .about__duo-col { border-left: 1px solid var(--border); }
+.about__duo-col .kicker { margin-bottom: 16px; margin-inline: 0; }
+.about__duo-col .about__founder-row { flex-direction: row; align-items: center; flex-wrap: nowrap; }
+.about__duo-col .about__founder { min-width: 0; }
+.about__duo-col > p:not(.kicker) { color: var(--text-dim); font-weight: 300; font-size: 1rem; line-height: 1.7; margin: 0; }
+.about__duo-col .about__founder-row { justify-content: flex-start; margin-bottom: 14px; }
+.about__duo-col .about__founder { margin: 0; }
+.about__duo-col h3 { line-height: 1.3; }
+.about__duo-col .card__link { display: inline-block; align-self: flex-start; margin-top: 22px; }
+.about__duo-body > :last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .about__duo { grid-template-columns: 1fr; }
+  .about__duo-col { padding: 28px 22px 26px; }
+  .about__duo-col + .about__duo-col { border-left: 0; border-top: 1px solid var(--border); }
+}
+
+/* ---------- Inside CANYO: Access Path as a horizontal 4-step progression ---------- */
+.page-inside .bts-layers {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px; align-items: stretch; max-width: none; margin: 0 0 28px;
+}
+.page-inside .bts-layer {
+  flex-direction: column; align-items: flex-start; text-align: left; gap: 12px;
+  padding: 22px 20px 20px;
+}
+.page-inside .bts-layer:hover { transform: none; }
+.page-inside .bts-layer__body { display: flex; flex-direction: column; flex: 1; width: 100%; }
+.page-inside .bts-layer__q { margin-top: auto; }
+.page-inside .bts-layer__arrow { align-self: center; padding: 0 2px; font-size: 1.15rem; }
+@media (max-width: 980px) {
+  .page-inside .bts-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .page-inside .bts-layer__arrow { display: none; }
+}
+@media (max-width: 600px) {
+  .page-inside .bts-layers { grid-template-columns: 1fr; gap: 0; }
+  .page-inside .bts-layer { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px 16px; }
+  .page-inside .bts-layer__arrow { display: block; padding: 4px 0; transform: rotate(90deg); }
+}
+
+/* ---------- Tighter vertical pacing: Homepage + Inside CANYO (copy unchanged) ---------- */
+.page-home .section, .page-inside .section { padding: 76px 0; }
+.page-home .section--compliance { padding: 64px 0; }
+.page-home .section--tight { padding: 36px 0; }
+.page-home .section__title, .page-inside .section__title { margin-bottom: 40px; }
+.page-home .hero, .page-inside .hero { padding-bottom: 80px; }
+@media (max-width: 1180px) {
+  .page-home .section, .page-inside .section { padding: 60px 0; }
+  .page-home .section--tight { padding: 30px 0; }
+  .page-home .hero, .page-inside .hero { padding-bottom: 64px; }
+}
+@media (max-width: 600px) {
+  .page-home .section, .page-inside .section { padding: 52px 0; }
+  .page-home .section.section--tight { padding: 30px 0; }
+  .page-home .section__title, .page-inside .section__title { margin-bottom: 32px; }
+}
+
+/* ---------- Centered section headings: keep the accent underline centered under the heading ---------- */
+:is([style*="text-align: center"], [style*="text-align:center"]) .section__title::after,
+.section__title:is([style*="text-align: center"], [style*="text-align:center"])::after {
+  left: 0; right: 0; margin-left: auto; margin-right: auto;
+  transform-origin: center;
+}
+
+/* About page: "Who's Behind the Work" folded into the bottom of the Founder card */
+.about__behind { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--border); }
+.about__behind .kicker { margin-bottom: 12px; }
+.about__behind p:not(.kicker) { color: var(--text-dim); font-weight: 300; font-size: 1.02rem; margin: 0; }
