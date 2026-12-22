@@ -658,10 +658,10 @@ body.menu-open { overflow: hidden; touch-action: none; }
    ABOUT — real CANYO story layout
    ============================================================ */
 .about__story-card {
-  padding: 40px;
+  padding: 36px 40px;
   background: var(--surface); border: 1px solid var(--border);
-  border-left: 4px solid var(--accent); border-radius: var(--radius);
-  margin-bottom: 60px;
+  border-radius: var(--radius);
+  margin-bottom: 44px;
   transition: background-color var(--transition), border-color var(--transition);
 }
 .about__founder { font-size: 1.5rem; margin: 6px 0 16px; }
@@ -1614,14 +1614,14 @@ body.menu-open { overflow: hidden; touch-action: none; }
 
 /* ---------- Statement callout box (glow) ---------- */
 .bts-statement--box {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--text);
-  border-radius: var(--radius);
-  padding: 32px 40px;
-  box-shadow: var(--shadow);
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 28px 8px;
+  box-shadow: none;
   position: relative;
-  overflow: hidden;
 }
 .bts-statement--box::before {
   display: none;
@@ -1783,9 +1783,8 @@ html, body { overflow-x: clip; }
 
 /* ---------- Page cards (About / Inside CANYO) — glow as independent pages ---------- */
 .about__story-card--glow {
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--text);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
   transition: border-color var(--transition), transform var(--transition);
