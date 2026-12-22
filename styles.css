@@ -1616,30 +1616,18 @@ body.menu-open { overflow: hidden; touch-action: none; }
 .bts-statement--box {
   background: var(--surface);
   border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--text);
   border-radius: var(--radius);
-  padding: 34px 40px;
-  box-shadow: 0 0 0 1px var(--accent-soft),
-              0 0 44px var(--accent-glow),
-              var(--shadow);
+  padding: 32px 40px;
+  box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
 }
 .bts-statement--box::before {
-  content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.7;
+  display: none;
 }
 @media (max-width: 640px) {
-  .bts-statement--box { padding: 26px 22px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bts-statement--box {
-    animation: statementGlow 5s ease-in-out infinite;
-  }
-  @keyframes statementGlow {
-    0%, 100% { box-shadow: 0 0 0 1px var(--accent-soft), 0 0 34px var(--accent-glow), var(--shadow); }
-    50%      { box-shadow: 0 0 0 1px var(--accent-soft), 0 0 58px var(--accent-glow), var(--shadow); }
-  }
+  .bts-statement--box { padding: 24px 20px; }
 }
 
 /* ---------- Access-path layer question (merged "four questions") ---------- */
@@ -1795,25 +1783,19 @@ html, body { overflow-x: clip; }
 
 /* ---------- Page cards (About / Inside CANYO) — glow as independent pages ---------- */
 .about__story-card--glow {
-  border-color: var(--border-strong);
-  box-shadow: 0 0 0 1px var(--accent-soft),
-              0 0 36px var(--accent-glow),
-              var(--shadow);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--text);
+  box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
-  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  transition: border-color var(--transition), transform var(--transition);
 }
 .about__story-card--glow::before {
-  content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.7;
+  display: none;
 }
 .about__story-card--glow:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent-soft),
-              0 0 54px var(--accent-glow),
-              var(--shadow);
-  transform: translateY(-3px);
+  border-color: var(--text);
+  transform: translateY(-2px);
 }
 
 /* Stack tile strip on homepage */
