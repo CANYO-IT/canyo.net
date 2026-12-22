@@ -35,37 +35,145 @@
 
   <!-- Structured data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://canyo.net/canyo-os/#webpage",
-        "url": "https://canyo.net/canyo-os/",
-        "name": "CanyoOS — Coming Soon | CANYO",
-        "description": "CanyoOS is the IT management system CANYO is building in-house to catch everyday computer problems early, keep Windows, Mac, and Linux devices fast, secure, updated, and backed up, and explain it all in plain English. Coming soon.",
-        "isPartOf": {"@id": "https://canyo.net/#website"},
-        "about": {"@id": "https://canyo.net/#organization"},
-        "breadcrumb": {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://canyo.net/"},
-            {"@type": "ListItem", "position": 2, "name": "CanyoOS", "item": "https://canyo.net/canyo-os/"}
-          ]
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "CanyoOS",
-        "url": "https://canyo.net/canyo-os/",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Windows, macOS, Linux",
-        "description": "CanyoOS is the IT management system CANYO is building in-house to catch everyday computer problems early and keep business devices fast, secure, updated, and backed up. Coming soon.",
-        "creator": {"@id": "https://canyo.net/#organization"},
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Coming soon. Included with CANYO managed IT services."}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "LocalBusiness"
+      ],
+      "@id": "https://canyo.net/#organization",
+      "name": "CANYO LLC",
+      "url": "https://canyo.net",
+      "logo": "https://canyo.net/assets/canyo-logo-square.png",
+      "description": "Veteran-owned managed IT services provider for businesses in Tucson and Southern Arizona.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tucson",
+        "addressRegion": "AZ",
+        "addressCountry": "US"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://canyo.net/canyo-os/#webpage",
+      "url": "https://canyo.net/canyo-os/",
+      "name": "CanyoOS — Coming Soon | CANYO",
+      "description": "CanyoOS is the IT management system CANYO is building in-house to catch everyday computer problems early, keep Windows, Mac, and Linux devices fast, secure, updated, and backed up, and explain it all in plain English. Coming soon.",
+      "isPartOf": {
+        "@id": "https://canyo.net/#website"
+      },
+      "about": {
+        "@id": "https://canyo.net/#organization"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://canyo.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "CanyoOS",
+            "item": "https://canyo.net/canyo-os/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CanyoOS",
+      "url": "https://canyo.net/canyo-os/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "description": "CanyoOS is the IT management system CANYO is building in-house to catch everyday computer problems early and keep business devices fast, secure, updated, and backed up. Coming soon.",
+      "creator": {
+        "@id": "https://canyo.net/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Coming soon. Included with CANYO managed IT services."
+      },
+      "@id": "https://canyo.net/canyo-os/#canyoos",
+      "publisher": {
+        "@id": "https://canyo.net/#organization"
+      },
+      "featureList": [
+        "Built in-house by CANYO, a Tucson managed IT provider, for small and medium-sized businesses",
+        "Two-tier safety model: safe routine maintenance runs automatically; sensitive or irreversible changes always stop for a CANYO engineer",
+        "Windows, Mac, and Linux support from day one",
+        "Eight-step care cycle: watch, spot, check permission, plan, fix, double-check, write it down, ask a person",
+        "Every action logged",
+        "Plain-English monthly owner reports and audit-ready history"
+      ],
+      "creativeWorkStatus": "Coming soon"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://canyo.net/canyo-os/#faq",
+      "isPartOf": {
+        "@id": "https://canyo.net/canyo-os/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is CanyoOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CanyoOS is the IT management system CANYO is building in-house. It's being designed to watch over a business's computers, catch everyday problems early, handle safe routine fixes automatically, and bring in a CANYO engineer whenever a real person is needed. It's coming soon and will be run by CANYO for its managed IT clients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is CANYO different from a traditional MSP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many IT providers wait for something to break and then fix it. CANYO focuses on prevention: keeping computers healthy, updated, and backed up before problems interrupt your team. CanyoOS is being built in-house to support that approach, with clear safety rules, a record of every action, and plain-English monthly summaries for business owners."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is autonomous IT management safe for my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's designed to be. CanyoOS uses a two-tier safety model: safe, routine maintenance such as updates, restarting stuck services, and backup checks can happen automatically, while sensitive or irreversible actions such as deleting files, changing accounts or permissions, or major changes always stop for a CANYO engineer. Every action is logged, and if a fix can't be confirmed, it goes to a person."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CanyoOS support Windows, Mac, and Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CanyoOS is being built to support Windows, Mac, and Linux computers equally from day one, so every device in your business gets the same care."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is CanyoOS launching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CanyoOS is coming soon, and a launch date hasn't been announced yet. CANYO already provides managed IT services to businesses in Tucson and Southern Arizona today. Follow the CANYO blog for progress updates, or contact us to learn more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I need to learn or manage CanyoOS myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CanyoOS is being built for CANYO's team to run on your behalf. You won't need to install, configure, or learn anything. You'll see the results in plain-English monthly summaries, and you'll still have real CANYO engineers to talk to."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <!-- Theme before first paint -->
@@ -388,7 +496,108 @@
       .os-decide__stage { padding: 30px; }
       .os-decide__stage:not(:last-child)::after { right: 15%; left: 15%; top: auto; bottom: 0; width: auto; height: 1px; }
     }
-  </style>
+  
+    /* ===== CanyoOS v2: step details, differentiators, safety tiers, scenarios, FAQ ===== */
+    .os-steps { margin-top: 64px; text-align: left; }
+    .os-steps__hint { text-align: center; font-size: .85rem; color: var(--os-text-faint); margin: 0 0 22px; }
+    .os-steps__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: start; }
+    .os-step {
+      border: 1px solid var(--os-line); border-radius: 16px;
+      background: color-mix(in srgb, var(--os-charcoal) 70%, transparent);
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+    .os-step:hover { border-color: rgba(52,213,196,.45); transform: translateY(-2px); }
+    .os-step[open] { border-color: rgba(52,213,196,.55); box-shadow: 0 0 30px rgba(52,213,196,.10); }
+    .os-step summary {
+      display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer;
+      list-style: none; min-height: 56px;
+    }
+    .os-step summary::-webkit-details-marker { display: none; }
+    .os-step summary:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 2px; border-radius: 16px; }
+    .os-step__num {
+      flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+      font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--os-accent);
+      border: 1px solid rgba(52,213,196,.45);
+    }
+    .os-step__title { flex: 1; font-size: 1rem; font-weight: 700; color: var(--os-text); }
+    .os-step__chev { flex: none; width: 10px; height: 10px; border-right: 2px solid var(--os-text-dim); border-bottom: 2px solid var(--os-text-dim); transform: rotate(45deg); transition: transform .3s; margin-top: -4px; }
+    .os-step[open] .os-step__chev { transform: rotate(225deg); margin-top: 4px; }
+    .os-step__body { padding: 0 20px 18px 70px; }
+    .os-step__body p { margin: 0 0 8px; font-size: .9rem; line-height: 1.6; color: var(--os-text-dim); }
+    .os-step__body strong { color: var(--os-text); font-weight: 600; }
+    .os-step__safe { padding: 10px 12px; border-radius: 10px; background: rgba(52,213,196,.08); border-left: 3px solid var(--os-accent); }
+    .os-step[open] .os-step__body { animation: osFade .35s ease; }
+    @keyframes osFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+    .os-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 52px; text-align: left; }
+    .os-card {
+      padding: 30px 28px; border-radius: 20px; border: 1px solid var(--os-line);
+      background: color-mix(in srgb, var(--os-charcoal) 60%, transparent);
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s;
+    }
+    .os-card:hover { transform: translateY(-4px); border-color: rgba(52,213,196,.45); box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+    .os-card__tag { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--os-accent); margin-bottom: 14px; }
+    .os-card h3 { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; color: var(--os-text); }
+    .os-card p { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--os-text-dim); }
+
+    .os-tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 52px; text-align: left; }
+    .os-tier { padding: 32px 30px; border-radius: 22px; border: 1px solid var(--os-line); background: var(--os-mid); }
+    .os-tier--auto { border-top: 3px solid var(--os-accent); }
+    .os-tier--human { border-top: 3px solid var(--os-accent-2); }
+    .os-tier__label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--os-text-faint); margin-bottom: 12px; }
+    .os-tier h3 { margin: 0 0 12px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+    .os-tier p { margin: 0 0 14px; font-size: .95rem; line-height: 1.6; color: var(--os-text-dim); }
+    .os-tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .os-tier li { position: relative; padding-left: 28px; font-size: .95rem; line-height: 1.5; color: var(--os-text); }
+    .os-tier li::before { content: ""; position: absolute; left: 0; top: .35em; width: 14px; height: 14px; border-radius: 50%; }
+    .os-tier--auto li::before { background: rgba(52,213,196,.25); box-shadow: inset 0 0 0 4px var(--os-accent); }
+    .os-tier--human li::before { background: rgba(110,231,255,.2); box-shadow: inset 0 0 0 4px var(--os-accent-2); }
+
+    .os-scn { margin-top: 48px; text-align: left; }
+    .os-scn__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
+    .os-scn__tab {
+      font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+      padding: 11px 18px; border-radius: 99px; min-height: 44px;
+      color: var(--os-text-dim); background: transparent; border: 1px solid var(--os-line);
+      transition: color .25s, border-color .25s, background .25s, box-shadow .25s;
+    }
+    .os-scn__tab:hover { color: var(--os-text); border-color: rgba(52,213,196,.5); }
+    .os-scn__tab[aria-selected="true"] { color: var(--os-ink); background: var(--os-accent); border-color: var(--os-accent); box-shadow: 0 0 26px rgba(52,213,196,.28); }
+    [data-theme="light"] .os-scn__tab[aria-selected="true"] { color: #fff; }
+    .os-scn__tab:focus-visible { outline: 2px solid var(--os-accent-2); outline-offset: 2px; }
+    .os-scn__panel {
+      padding: 32px; border-radius: 22px; border: 1px solid var(--os-line);
+      background: color-mix(in srgb, var(--os-charcoal) 70%, transparent);
+    }
+    .os-scn.js .os-scn__panel { display: none; }
+    .os-scn.js .os-scn__panel.is-active { display: block; }
+    .os-scn:not(.js) .os-scn__tabs { display: none; }
+    .os-scn:not(.js) .os-scn__panel { margin-bottom: 18px; }
+    .os-scn__panel.is-active { animation: osFade .4s ease; }
+    .os-scn__title { margin: 0 0 22px; font-size: 1.25rem; font-weight: 700; text-align: center; letter-spacing: -.02em; }
+    .os-scn__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .os-scn__col { padding: 22px; border-radius: 16px; border: 1px solid var(--os-line); }
+    .os-scn__col--before { opacity: .85; }
+    .os-scn__col--after { border-color: rgba(52,213,196,.5); background: rgba(52,213,196,.06); }
+    .os-scn__label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 10px; color: var(--os-text-faint); }
+    .os-scn__col--after .os-scn__label { color: var(--os-accent); }
+    .os-scn__col p { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--os-text-dim); }
+
+    .os-faq { max-width: 780px; margin: 44px auto 0; text-align: left; display: grid; gap: 12px; }
+    .os-faq .faq__item { background: var(--os-mid); border-color: var(--os-line); }
+    .os-faq .faq__item summary { color: var(--os-text); }
+    .os-faq .faq__item p { color: var(--os-text-dim); }
+
+    @media (max-width: 860px) {
+      .os-steps__grid, .os-cards, .os-tiers, .os-scn__cols { grid-template-columns: 1fr; }
+      .os-step__body { padding-left: 20px; }
+      .os-scn__panel { padding: 22px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .os-step[open] .os-step__body, .os-scn__panel.is-active { animation: none; }
+      .os-step, .os-card { transition: none; }
+    }
+</style>
 </head>
 <body class="os-page">
 
@@ -526,6 +735,77 @@
           </div>
         </div>
         <p class="os-loop__closing rv" data-d="4">Every step is written down, so you always know what happened and why.</p>
+        <!-- Expanded step-by-step explanations -->
+        <div class="os-steps rv" data-d="2">
+          <p class="os-steps__hint">Tap any step to see what happens, why it matters to your business, and the safety check built in.</p>
+          <div class="os-steps__grid">
+            <details class="os-step" open>
+              <summary><span class="os-step__num">01</span><span class="os-step__title">Watch</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> CanyoOS keeps a constant, up-to-date picture of each computer: updates, storage, performance, backups, and anything unusual.</p>
+                <p><strong>Why it matters:</strong> Small problems get noticed early, often before anyone on your team feels them.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> It only observes. Watching never changes anything on its own.</p>
+              </div>
+            </details>
+            <details class="os-step">
+              <summary><span class="os-step__num">02</span><span class="os-step__title">Spot</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> What it sees is compared with how that computer should be running, so anything off stands out.</p>
+                <p><strong>Why it matters:</strong> You don't have to wait for an employee to report a problem, or for something to break completely.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> Each computer is measured against trusted security standards, not guesswork.</p>
+              </div>
+            </details>
+            <details class="os-step">
+              <summary><span class="os-step__num">03</span><span class="os-step__title">Check permission</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> Before acting, CanyoOS checks whether this kind of fix is approved to run automatically.</p>
+                <p><strong>Why it matters:</strong> Routine upkeep happens quietly, while anything sensitive waits for a person.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> Anything that deletes files, changes accounts or permissions, or makes a major change always stops for a CANYO engineer.</p>
+              </div>
+            </details>
+            <details class="os-step">
+              <summary><span class="os-step__num">04</span><span class="os-step__title">Plan</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> The fix is mapped out first: what it will change, and what it could affect.</p>
+                <p><strong>Why it matters:</strong> No surprises for your team in the middle of the workday.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> Fixes are chosen to be safe and reversible wherever possible.</p>
+              </div>
+            </details>
+            <details class="os-step">
+              <summary><span class="os-step__num">05</span><span class="os-step__title">Fix</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> The approved fix runs, such as installing an update, restarting a stuck service, or clearing out clutter.</p>
+                <p><strong>Why it matters:</strong> Everyday issues get solved in the background instead of turning into support tickets.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> Only pre-approved, low-risk fixes run automatically.</p>
+              </div>
+            </details>
+            <details class="os-step">
+              <summary><span class="os-step__num">06</span><span class="os-step__title">Double-check</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> Afterwards, CanyoOS checks that the problem is actually gone.</p>
+                <p><strong>Why it matters:</strong> A fix that didn't work doesn't get marked as done.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> If a fix can't be confirmed, it stops and goes to a person instead of retrying blindly.</p>
+              </div>
+            </details>
+            <details class="os-step">
+              <summary><span class="os-step__num">07</span><span class="os-step__title">Write it down</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> What was noticed, what was done, and how it turned out is recorded.</p>
+                <p><strong>Why it matters:</strong> You get a clear history for your monthly summary, and ready answers if an auditor or insurer asks.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> Every action is logged, so nothing happens off the books.</p>
+              </div>
+            </details>
+            <details class="os-step">
+              <summary><span class="os-step__num">08</span><span class="os-step__title">Ask a person</span><span class="os-step__chev" aria-hidden="true"></span></summary>
+              <div class="os-step__body">
+                <p><strong>What happens:</strong> When something is unclear, unusual, or important, it goes to a CANYO engineer with the full story attached.</p>
+                <p><strong>Why it matters:</strong> Judgment calls are made by people who know your business, not guessed at by software.</p>
+                <p class="os-step__safe"><strong>Safety check:</strong> When in doubt, CanyoOS asks a human.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -624,6 +904,154 @@
             <div class="bar"><i></i><i></i><i></i></div>
             <p><strong>Waiting for an engineer</strong><br>Something important needs a decision, so it's been passed to our team for review.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- WHAT MAKES CANYOOS DIFFERENT -->
+    <section class="os-sec os-sec--dark" id="different">
+      <div class="os-wrap os-center">
+        <span class="os-eyebrow rv">What makes it different</span>
+        <h2 class="os-h2 rv" data-d="1">Built for real businesses, by the team that looks after them.</h2>
+        <p class="os-sub rv" data-d="2">CanyoOS isn't a generic IT tool with a new label. It's being designed in-house by CANYO, a managed IT provider in Tucson, around what small and medium-sized businesses actually need.</p>
+        <div class="os-cards">
+          <article class="os-card rv">
+            <span class="os-card__tag">Built in-house</span>
+            <h3>Made by CANYO, for our clients</h3>
+            <p>Designed by the same team that answers your calls, so it fits how we already care for your business, instead of forcing your business to fit a generic tool.</p>
+          </article>
+          <article class="os-card rv" data-d="1">
+            <span class="os-card__tag">Two-tier safety</span>
+            <h3>Automatic where it's safe, human where it matters</h3>
+            <p>Routine fixes happen quietly in the background. Sensitive or irreversible changes always stop for a CANYO engineer. Never a black box, and every action is logged.</p>
+          </article>
+          <article class="os-card rv" data-d="2">
+            <span class="os-card__tag">Every platform</span>
+            <h3>Windows, Mac, and Linux, equally</h3>
+            <p>CanyoOS is being built to treat Windows, Mac, and Linux computers with the same care from day one, so no device is left out.</p>
+          </article>
+          <article class="os-card rv" data-d="3">
+            <span class="os-card__tag">Plain English</span>
+            <h3>Monthly reports and a clear history</h3>
+            <p>Owners get a plain-English monthly summary of what was checked, fixed, and needs attention, backed by a recorded history that's ready if an auditor or insurer asks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-TIER SAFETY MODEL -->
+    <section class="os-sec os-sec--light" id="safety">
+      <div class="os-wrap os-center">
+        <span class="os-eyebrow rv">The two-tier safety model</span>
+        <h2 class="os-h2 rv" data-d="1">Clear rules for what happens automatically, and what waits for a person.</h2>
+        <p class="os-sub rv" data-d="2">CanyoOS is being designed around one simple idea: let software handle the safe, everyday work, and let people make the decisions that matter.</p>
+        <div class="os-tiers">
+          <div class="os-tier os-tier--auto rv">
+            <span class="os-tier__label">Tier 1 · Handled automatically</span>
+            <h3>Safe, routine maintenance</h3>
+            <p>Everyday upkeep that is low-risk and easy to undo can run quietly in the background:</p>
+            <ul>
+              <li>Installing routine updates</li>
+              <li>Restarting a stuck service or app</li>
+              <li>Clearing temporary files and clutter</li>
+              <li>Checking that backups actually worked</li>
+              <li>Fixing common printer and app problems</li>
+            </ul>
+          </div>
+          <div class="os-tier os-tier--human rv" data-d="1">
+            <span class="os-tier__label">Tier 2 · Always waits for a person</span>
+            <h3>Sensitive or irreversible changes</h3>
+            <p>Anything that could be hard to undo, or that affects people, data, or security, always stops for a CANYO engineer:</p>
+            <ul>
+              <li>Deleting user files or data</li>
+              <li>Changing accounts or permissions</li>
+              <li>Changing security settings</li>
+              <li>Restoring from backup</li>
+              <li>Major changes to your systems</li>
+            </ul>
+          </div>
+        </div>
+        <p class="os-pull rv" data-d="2">Never a black box. Every action is logged, and anything unusual goes to a real engineer.</p>
+      </div>
+    </section>
+
+    <!-- SCENARIOS -->
+    <section class="os-sec os-sec--dark" id="scenarios">
+      <div class="os-wrap os-center">
+        <span class="os-eyebrow rv">See the difference</span>
+        <h2 class="os-h2 rv" data-d="1">Four ordinary moments. Two very different outcomes.</h2>
+        <p class="os-sub rv" data-d="2">Pick a scenario to see how a typical "call us when it breaks" approach compares with what CanyoOS is being built to do. These are illustrative examples, not client records.</p>
+        <div class="os-scn rv" data-d="3">
+          <div class="os-scn__tabs" role="tablist" aria-label="Example scenarios">
+            <button class="os-scn__tab" role="tab" id="scnTab1" aria-controls="scn1" aria-selected="true">Tuesday morning update</button>
+            <button class="os-scn__tab" role="tab" id="scnTab2" aria-controls="scn2" aria-selected="false" tabindex="-1">Backup quietly stopped</button>
+            <button class="os-scn__tab" role="tab" id="scnTab3" aria-controls="scn3" aria-selected="false" tabindex="-1">New employee starts</button>
+            <button class="os-scn__tab" role="tab" id="scnTab4" aria-controls="scn4" aria-selected="false" tabindex="-1">Suspicious account change</button>
+          </div>
+
+          <div class="os-scn__panel" role="tabpanel" id="scn1" aria-labelledby="scnTab1">
+            <h3 class="os-scn__title">A failing update on a Tuesday morning</h3>
+            <div class="os-scn__cols">
+              <div class="os-scn__col os-scn__col--before"><span class="os-scn__label">Traditional IT</span><p>The update fails overnight. On Tuesday morning, three employees can't open the software they need and call for help. Work waits while someone investigates.</p></div>
+              <div class="os-scn__col os-scn__col--after"><span class="os-scn__label">CANYO with CanyoOS</span><p>The failed update is spotted overnight. Because retrying a routine update is safe, it's handled in the background and double-checked. Your team arrives to computers that work, and it shows up in your monthly summary.</p></div>
+            </div>
+          </div>
+          <div class="os-scn__panel" role="tabpanel" id="scn2" aria-labelledby="scnTab2">
+            <h3 class="os-scn__title">A laptop backup that silently stopped</h3>
+            <div class="os-scn__cols">
+              <div class="os-scn__col os-scn__col--before"><span class="os-scn__label">Traditional IT</span><p>The backup stopped weeks ago, but nobody noticed. It's only discovered when the laptop fails and the files are needed.</p></div>
+              <div class="os-scn__col os-scn__col--after"><span class="os-scn__label">CANYO with CanyoOS</span><p>The missed backup is noticed quickly. Safe checks and fixes run automatically, and if it still can't be confirmed, a CANYO engineer steps in. You find out from a clear note, not a disaster.</p></div>
+            </div>
+          </div>
+          <div class="os-scn__panel" role="tabpanel" id="scn3" aria-labelledby="scnTab3">
+            <h3 class="os-scn__title">A new employee's first day</h3>
+            <div class="os-scn__cols">
+              <div class="os-scn__col os-scn__col--before"><span class="os-scn__label">Traditional IT</span><p>The new laptop turns out to be missing updates and security settings. The first morning is spent setting things up and waiting.</p></div>
+              <div class="os-scn__col os-scn__col--after"><span class="os-scn__label">CANYO with CanyoOS</span><p>The device is checked against the same standard as every other computer. Routine setup items are handled automatically, and anything involving accounts or permissions is approved by a CANYO engineer first.</p></div>
+            </div>
+          </div>
+          <div class="os-scn__panel" role="tabpanel" id="scn4" aria-labelledby="scnTab4">
+            <h3 class="os-scn__title">A suspicious account change</h3>
+            <div class="os-scn__cols">
+              <div class="os-scn__col os-scn__col--before"><span class="os-scn__label">Traditional IT</span><p>An unexpected change to an account's permissions goes unnoticed until something goes wrong, or someone happens to spot it.</p></div>
+              <div class="os-scn__col os-scn__col--after"><span class="os-scn__label">CANYO with CanyoOS</span><p>The unusual change is flagged right away. Because account and permission changes are always Tier 2, nothing is changed automatically. A CANYO engineer reviews it with the full story and decides what happens next, and everything is logged.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="os-sec os-sec--light" id="faq">
+      <div class="os-wrap os-center">
+        <span class="os-eyebrow rv">Questions, answered</span>
+        <h2 class="os-h2 rv" data-d="1">CanyoOS FAQ</h2>
+        <div class="os-faq rv" data-d="2">
+          <details class="faq__item" open>
+            <summary>What is CanyoOS?<span class="faq__chev"></span></summary>
+            <p>CanyoOS is the IT management system CANYO is building in-house. It's being designed to watch over a business's computers, catch everyday problems early, handle safe routine fixes automatically, and bring in a CANYO engineer whenever a real person is needed. It's coming soon and will be run by CANYO for its managed IT clients.</p>
+          </details>
+          <details class="faq__item">
+            <summary>How is CANYO different from a traditional MSP?<span class="faq__chev"></span></summary>
+            <p>Many IT providers wait for something to break and then fix it. CANYO focuses on prevention: keeping computers healthy, updated, and backed up before problems interrupt your team. CanyoOS is being built in-house to support that approach, with clear safety rules, a record of every action, and plain-English monthly summaries for business owners.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Is autonomous IT management safe for my business?<span class="faq__chev"></span></summary>
+            <p>It's designed to be. CanyoOS uses a two-tier safety model: safe, routine maintenance such as updates, restarting stuck services, and backup checks can happen automatically, while sensitive or irreversible actions such as deleting files, changing accounts or permissions, or major changes always stop for a CANYO engineer. Every action is logged, and if a fix can't be confirmed, it goes to a person.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Does CanyoOS support Windows, Mac, and Linux?<span class="faq__chev"></span></summary>
+            <p>Yes. CanyoOS is being built to support Windows, Mac, and Linux computers equally from day one, so every device in your business gets the same care.</p>
+          </details>
+          <details class="faq__item">
+            <summary>When is CanyoOS launching?<span class="faq__chev"></span></summary>
+            <p>CanyoOS is coming soon, and a launch date hasn't been announced yet. CANYO already provides managed IT services to businesses in Tucson and Southern Arizona today. Follow the CANYO blog for progress updates, or contact us to learn more.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Will I need to learn or manage CanyoOS myself?<span class="faq__chev"></span></summary>
+            <p>No. CanyoOS is being built for CANYO's team to run on your behalf. You won't need to install, configure, or learn anything. You'll see the results in plain-English monthly summaries, and you'll still have real CANYO engineers to talk to.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -739,6 +1167,38 @@
 
 
     })();
+  </script>
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.os-scn__tab'));
+    if (!tabs.length) return;
+    document.querySelector('.os-scn').classList.add('js');
+    select(tabs[0], false);
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) {
+          panel.hidden = !on;
+          panel.classList.toggle('is-active', on);
+        }
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') n = 0;
+        if (e.key === 'End') n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); select(tabs[n], true); }
+      });
+    });
+  })();
   </script>
 </body>
 </html>

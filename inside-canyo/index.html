@@ -325,19 +325,19 @@
           <article class="card reveal">
             <span class="card__tag mono" style="margin-bottom: 12px;">LAYER 2 — USERNAME + PASSWORD</span>
             <h3>Authentication Gateway</h3>
-            <p>Assume, purely for the sake of explaining the architecture, that someone somehow makes it through the private network layer. They still haven't reached the application. The next boundary is a dedicated authentication gateway requiring a separate username and password. These credentials are not the same credentials used by the underlying application. Getting through the private network therefore does not automatically make someone an authenticated user.</p>
+            <p>Suppose, for the sake of explanation, that someone made it through the private network layer. They still haven't reached the application. The next boundary is a dedicated authentication gateway requiring a separate username and password. These credentials are not the same credentials used by the underlying application. Getting through the private network therefore does not automatically make someone an authenticated user.</p>
           </article>
 
           <article class="card reveal">
             <span class="card__tag mono" style="margin-bottom: 12px;">LAYER 3 — SECOND FACTOR</span>
             <h3>Second-Factor Verification</h3>
-            <p>Take the hypothetical one step further: suppose someone somehow obtains the correct gateway username and password. They're still not through. The next step requires an independent second factor of authentication. This creates another separate requirement before the protected application can be accessed — a compromised password alone is not intended to be sufficient.</p>
+            <p>Now suppose someone also obtained the correct gateway username and password. They're still not through. The next step requires an independent second factor of authentication. This creates another separate requirement before the protected application can be accessed — a compromised password alone is not intended to be sufficient.</p>
           </article>
 
           <article class="card reveal">
             <span class="card__tag mono" style="margin-bottom: 12px;">LAYER 4 — SEPARATE CREDENTIALS</span>
             <h3>Application Authentication</h3>
-            <p>Now suppose someone somehow makes it through every previous layer. They finally reach the actual internal application — and they're still not automatically logged in. The individual application maintains its own separate authentication, with credentials distinct from those used by the gateway. We deliberately don't identify which internal applications we run: the architecture is what matters, and publishing a target list would only hand out enumeration information.</p>
+            <p>Finally, suppose someone made it through every previous layer. They finally reach the actual internal application — and they're still not automatically logged in. The individual application maintains its own separate authentication, with credentials distinct from those used by the gateway. We deliberately don't identify which internal applications we run: the architecture is what matters, and publishing a list of targets would only make an attacker's job easier.</p>
           </article>
         </div>
 
@@ -395,7 +395,7 @@
             <span class="bts-layer__num">OS</span>
             <div class="bts-layer__body">
               <h3>CanyoOS <span class="card__tag mono" style="margin-left:8px;vertical-align:middle;">COMING SOON</span></h3>
-              <p>CANYO's own vertically integrated RMM, custom-built in-house to unify management, visibility, security, and automation across every endpoint.</p>
+              <p>CANYO's own IT management system, built in-house to bring management, visibility, security, and automation together across every computer.</p>
             </div>
           </a>
           <div class="bts-layer__arrow" aria-hidden="true">↓</div>
@@ -515,7 +515,7 @@
         <p class="reveal" style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 8px;">A configuration isn't proof. A policy isn't proof. A checkbox isn't proof.</p>
         <p class="bts-statement reveal" style="margin-bottom: 34px;">Behavior is <span class="accent">proof.</span></p>
         <p class="reveal" style="color: var(--text-dim); margin-bottom: 18px; text-align: left;">When we introduce security-relevant infrastructure or configurations, we test the isolation and behavior against controlled, disposable systems before trusting those configurations with real client data. The goal is to discover mistakes while they're cheap and harmless to fix. We would much rather discover that an isolation boundary doesn't behave as expected in a throwaway environment than discover the same thing after a real client system is involved.</p>
-        <p class="reveal" style="font-weight: 600; text-align: left;">This is the same philosophy we apply throughout CANYO: <a href="../#about">Verification Over Assumption</a>.</p>
+        <p class="reveal" style="font-weight: 600; text-align: left;">This is the same philosophy we apply throughout CANYO: <a href="../#about">Verification Over Trust</a>.</p>
       </div>
     </section>
 
@@ -621,6 +621,8 @@
           <span class="wt-stage" data-s="7">08 ESCALATE</span>
           </div>
           <div class="wt-controls">
+            <button type="button" class="wt-btn mono" id="wtPlay">PLAY</button>
+            <button type="button" class="wt-btn ghost mono" id="wtReplay">REPLAY</button>
             <a class="wt-btn mono" href="../machine/" style="text-decoration:none;display:inline-flex;align-items:center">OPEN THE LIVE MACHINE →</a>
           </div>
         </div>
@@ -924,8 +926,8 @@
         delay+= (line.cls==='st'?380:900);
       });
     }
-    playBtn.addEventListener('click',run);
-    replayBtn.addEventListener('click',run);
+    if(playBtn)playBtn.addEventListener('click',run);
+    if(replayBtn)replayBtn.addEventListener('click',run);
   })();
   </script>
 </body>

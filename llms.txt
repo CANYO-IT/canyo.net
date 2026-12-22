@@ -56,3 +56,16 @@
 - Clutch: https://clutch.co/profile/canyo
 - Goodfirms: https://www.goodfirms.co/company/canyo-llc
 - GitHub: https://github.com/CANYO-IT
+
+## CanyoOS (Coming Soon) — Key Facts
+
+- What it is: CanyoOS is the IT management system CANYO is building in-house. It is designed to watch over a business's computers, catch everyday problems early, handle safe routine fixes automatically, and bring in a CANYO engineer whenever a real person is needed.
+- Status: Coming soon. No launch date has been announced. CANYO provides managed IT services today.
+- Who builds it: CANYO, a veteran-owned managed IT provider in Tucson, Arizona, designing it specifically for small and medium-sized businesses rather than relabeling a generic IT tool.
+- Who runs it: CANYO's team, on behalf of its managed IT clients. Clients do not need to install, configure, or learn anything.
+- Two-tier safety model: Tier 1, safe routine maintenance (routine updates, restarting stuck services or apps, clearing temporary files, backup checks, common printer and app fixes) can run automatically. Tier 2, sensitive or irreversible actions (deleting user files, changing accounts or permissions, changing security settings, restoring from backup, major changes) always stop for a CANYO engineer.
+- Accountability: Every action is logged. If an automatic fix cannot be confirmed, it stops and goes to a person instead of retrying blindly. When in doubt, CanyoOS asks a human.
+- Platforms: Windows, Mac, and Linux, supported equally from day one.
+- Care cycle: Watch, Spot, Check permission, Plan, Fix, Double-check, Write it down, Ask a person.
+- Reporting: Plain-English monthly summaries for business owners, backed by a recorded history that is ready if an auditor or insurer asks.
+- Learn more: https://canyo.net/canyo-os/
