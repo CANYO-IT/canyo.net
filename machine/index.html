@@ -23,10 +23,6 @@
 <meta name="twitter:image" content="https://canyo.net/assets/og-image.png">
 <meta name="author" content="CANYO LLC">
 <!-- Favicons: default dark (Google), light-mode swap -->
-<link rel="icon" type="image/png" href="../assets/favicon-dark.png" sizes="512x512">
-<link rel="icon" type="image/png" href="../assets/favicon-light.png" sizes="512x512" media="(prefers-color-scheme: light)">
-<link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 24x24 32x32 48x48">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"The CANYO Machine","url":"https://canyo.net/machine/","description":"An interactive simulation of a day in managed IT — auto-remediation, secure file restore, AI ticketing, and human escalation.","isPartOf":{"@type":"WebSite","name":"CANYO","url":"https://canyo.net/"},"about":{"@type":"Organization","name":"CANYO LLC","url":"https://canyo.net/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://canyo.net/"},{"@type":"ListItem","position":2,"name":"The CANYO Machine","item":"https://canyo.net/machine/"}]}}
 </script>
@@ -301,6 +297,17 @@ input{font-family:var(--fm)}
   .stepsdots{margin-top:9px}
 }
 </style>
+  <!-- Favicons. Transparent CANYO mark, no background panel. The default (no media query)
+       is the black mark on transparency, which is what Google's favicon crawler shows in search results.
+       Dark-mode browsers swap to the white mark; light-mode browsers keep the black mark. -->
+  <link rel="icon" href="../favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" href="../assets/favicon-48.png" sizes="48x48">
+  <link rel="icon" type="image/png" href="../assets/favicon-96.png" sizes="96x96">
+  <link rel="icon" type="image/png" href="../assets/favicon-192.png" sizes="192x192">
+  <link rel="icon" type="image/png" href="../assets/favicon-512.png" sizes="512x512">
+  <link rel="icon" type="image/png" href="../assets/favicon-dark.png" sizes="512x512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../assets/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>

@@ -56,7 +56,7 @@
       "name": "CANYO LLC",
       "legalName": "CANYO LLC",
       "url": "https://canyo.net",
-      "logo": "https://canyo.net/assets/canyo-logo-white.png",
+      "logo": "https://canyo.net/assets/canyo-logo-square.png",
       "image": "https://canyo.net/assets/og-image.png",
       "alternateName": ["CANYO", "CANYO IT", "CANYO IT Systems & Management"],
       "description": "Veteran-owned managed IT services provider serving businesses in Tucson and Southern Arizona. 24/7 monitoring, cybersecurity, backup and recovery, compliance support, and on-site support with flat-rate monthly pricing.",
@@ -217,18 +217,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
-  <!-- Favicons. The default (no media query) is the white mark on a dark panel: it is what
-       Google's favicon crawler reads and what shows in search results. Light mode swaps to the
-       black mark on a light panel via prefers-color-scheme. Dark UI keeps the white mark. -->
-  <link rel="icon" type="image/png" href="assets/favicon-dark.png" sizes="512x512">
-  <link rel="icon" type="image/png" href="assets/favicon-dark-32.png" sizes="32x32">
-  <link rel="icon" type="image/png" href="assets/favicon-dark-16.png" sizes="16x16">
-  <link rel="icon" type="image/png" href="assets/favicon-light.png" sizes="512x512" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="assets/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="assets/favicon-light-16.png" sizes="16x16" media="(prefers-color-scheme: light)">
-  <link rel="alternate icon" href="assets/favicon.ico" sizes="16x16 24x24 32x32 48x48">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=35">
+  <!-- Favicons. Transparent CANYO mark, no background panel. The default (no media query)
+       is the black mark on transparency, which is what Google's favicon crawler shows in search results.
+       Dark-mode browsers swap to the white mark; light-mode browsers keep the black mark. -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" href="assets/favicon-48.png" sizes="48x48">
+  <link rel="icon" type="image/png" href="assets/favicon-96.png" sizes="96x96">
+  <link rel="icon" type="image/png" href="assets/favicon-192.png" sizes="192x192">
+  <link rel="icon" type="image/png" href="assets/favicon-512.png" sizes="512x512">
+  <link rel="icon" type="image/png" href="assets/favicon-dark.png" sizes="512x512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="assets/favicon-dark-32.png" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -271,7 +271,7 @@
       "name": "What is CanyoOS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CanyoOS is the operating layer behind how we run your IT. Instead of reacting to problems, it continuously maintains a known-good state on every machine — applying your policies, verifying each change, and proving the result with a documented receipt. <a href=\"canyo-os/\">See how CanyoOS works →</a>"
+        "text": "CanyoOS is the IT management system we're building in-house to look after your computers. Instead of reacting to problems, it's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. <a href=\"canyo-os/\">See how CanyoOS works →</a>"
       }
     },
     {
@@ -351,7 +351,7 @@
       "name": "How does my team work remotely without exposing our network?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We build secure remote access on Tailscale — a SOC 2 Type II–certified, WireGuard-based platform — with no exposed ports and no public attack surface. Your team reaches office systems from anywhere, encrypted end to end. It's part of your plan."
+        "text": "We build secure remote access on a private, encrypted network (Tailscale), with no remote-access door left open to the public internet. Your team reaches office systems from anywhere, encrypted end to end. It's part of your plan."
       }
     },
     {
@@ -383,7 +383,7 @@
       "name": "What happens if CANYO detects a problem before I do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Remediation may begin automatically for known, low-risk issues. We investigate, document the result, and contact you before making any change that requires your approval."
+        "text": "We may start fixing known, low-risk issues automatically. We investigate, document the result, and contact you before making any change that requires your approval."
       }
     },
     {
@@ -391,7 +391,7 @@
       "name": "Does CANYO manage our passwords?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CANYO securely manages the credentials required to administer your environment. Access is protected through layered authentication, restricted connectivity, and least-privilege permissions. We do not provide personal or corporate password management tools."
+        "text": "CANYO securely manages the credentials required to administer your environment. Access is protected with multiple sign-in checks, restricted connections, and by giving each account only the access it needs. We do not provide personal or corporate password management tools."
       }
     },
     {
@@ -476,7 +476,7 @@
           <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -625,7 +625,7 @@
         <div class="about__story-card reveal" style="margin-top: 50px;">
           <p class="kicker mono">// POWERED BY CANYOOS</p>
           <h3 style="font-size: 1.5rem; margin-bottom: 16px;">What Makes CANYO Different? <span class="accent">CanyoOS</span> <span class="card__tag mono" style="margin-left:8px;vertical-align:middle;">COMING SOON</span></h3>
-          <p>CanyoOS is the operating layer behind every CANYO managed environment. It continuously watches each device, detects when something is off, and fixes safe problems automatically — while escalating anything important to a real technician. Every action is recorded, so nothing happens without accountability.</p>
+          <p>CanyoOS is the IT management system we're building in-house at CANYO. It's being designed to continuously watch each device, detects when something is off, and fixes safe problems automatically — while escalating anything important to a real technician. Every action is recorded, so nothing happens without accountability.</p>
           <a href="canyo-os/" class="card__link mono" style="margin-top: 18px;">SEE HOW CANYOOS WORKS →</a>
         </div>
       </div>
@@ -757,7 +757,7 @@
         <div class="about__story-card about__story-card--glow reveal" id="inside-canyo" style="margin: 54px 0 0;">
           <p class="kicker mono">// INSIDE CANYO</p>
           <h3 style="font-size: 1.5rem; margin-bottom: 16px;">We Don't Just Tell You How We Operate. <span class="accent">We Show You.</span></h3>
-          <p>We build around four principles: <strong>least privilege</strong>, <strong>defense in depth</strong>, <strong>verification over trust</strong>, and <strong>isolation by default</strong>. Our own infrastructure uses layered access, restricted backup credentials, network isolation, and careful provisioning — the same standard we apply to the environments we manage. That operating discipline is what powers <a href="canyo-os/">CanyoOS</a>.</p>
+          <p>We build around four principles: <strong>least privilege</strong> (only the access needed), <strong>defense in depth</strong> (several layers of protection), <strong>verification over trust</strong> (we test, we don't assume), and <strong>isolation by default</strong> (systems stay separated unless they need to connect). Our own infrastructure uses layered access, restricted backup credentials, network isolation, and careful provisioning — the same standard we apply to the environments we manage. That operating discipline is what powers <a href="canyo-os/">CanyoOS</a>.</p>
           <a href="inside-canyo/" class="card__link mono" style="margin-top: 18px;">READ: INSIDE CANYO — HOW CANYO ACTUALLY RUNS →</a>
         </div>
       </div>
@@ -783,7 +783,7 @@
         <div class="cards" style="grid-template-columns: 1fr; text-align: left;">
           <article class="card reveal">
             <h3>What "Proactive" Looks Like</h3>
-            <p>A workstation's printing service stops unexpectedly. CANYO's monitoring detects the failure and creates a ticket. An approved remediation script attempts to restore the service. The result is verified automatically. If the problem falls outside the approved remediation process, the issue is escalated for further analysis and human intervention. The employee may never notice anything happened. That's proactive IT.</p>
+            <p>A workstation's printing service stops unexpectedly. CANYO's monitoring detects the failure and creates a ticket. An approved automatic fix tries to restart the service. The result is verified automatically. If the problem isn't one the automatic fix is approved to handle, the issue is escalated for further analysis and human intervention. The employee may never notice anything happened. That's proactive IT.</p>
             <span class="card__tag mono">REAL-WORLD EXAMPLE</span>
           </article>
         </div>
@@ -898,7 +898,7 @@
             <div class="report__metric"><span class="report__value mono">0</span><span class="report__label">Critical incidents</span></div>
             <div class="report__metric"><span class="report__value mono">2</span><span class="report__label">Open tickets</span></div>
             <div class="report__metric"><span class="report__value mono">3</span><span class="report__label">Devices needing attention</span></div>
-            <div class="report__metric"><span class="report__value mono">1</span><span class="report__label">EOL devices</span></div>
+            <div class="report__metric"><span class="report__value mono">1</span><span class="report__label">Outdated devices</span></div>
             <div class="report__metric"><span class="report__value mono">0</span><span class="report__label">Security incidents</span></div>
           </div>
           <div class="report__changes">
@@ -992,12 +992,12 @@
             <p class="kicker mono">// SECURE REMOTE ACCESS</p>
             <h2 class="compliance__title">Your Office, From Anywhere.<br>No Exposed VPN Ports.</h2>
             <p>Whether your team is at home, on the road, or on a job site, they open their laptop and they're in — files, applications, and internal systems, exactly as if they were sitting at their desks.</p>
-            <p>Traditional remote access hangs a door on the public internet and hopes nobody knocks. Ours is built differently: management connections run through Tailscale — a SOC 2 Type II–certified platform using WireGuard-based encryption — rather than exposing traditional remote-access ports to the public internet. Every connection is encrypted end to end, and it's included in every plan.</p>
+            <p>Traditional remote access hangs a door on the public internet and hopes nobody knocks. Ours is built differently: your team's connections run through a private, encrypted network (Tailscale) instead of leaving a remote-access door open to the public internet. Every connection is encrypted end to end, and it's included in every plan.</p>
             <div class="compliance__chips">
-              <span class="chip mono">WIREGUARD-BASED</span>
-              <span class="chip mono">SOC 2 TYPE II PLATFORM</span>
+              <span class="chip mono">ENCRYPTED END TO END</span>
+              <span class="chip mono">PRIVATE SECURE NETWORK</span>
               <span class="chip mono">NO EXPOSED VPN PORTS</span>
-              <span class="chip mono">REDUCED ATTACK SURFACE</span>
+              <span class="chip mono">FEWER WAYS IN FOR ATTACKERS</span>
             </div>
           </div>
         </div>
@@ -1021,7 +1021,7 @@
           <div class="vs__row"><span>Fix the symptom</span><span>Identify the cause</span></div>
           <div class="vs__row"><span>"Backup succeeded"</span><span>Verify recovery</span></div>
           <div class="vs__row"><span>Trust the configuration</span><span>Test the behavior</span></div>
-          <div class="vs__row"><span>Shared admin credentials</span><span>Least-privilege access</span></div>
+          <div class="vs__row"><span>Shared admin passwords</span><span>Each person gets only the access they need</span></div>
           <div class="vs__row"><span>Knowledge in someone's head</span><span>Documented environment</span></div>
           <div class="vs__row"><span>Ticket closed when fix is applied</span><span>Ticket closed when outcome is verified</span></div>
           <div class="vs__row"><span>Projects create revenue</span><span>Fewer problems is success</span></div>
@@ -1050,7 +1050,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>What is CanyoOS?<span class="faq__chev"></span></summary>
-            CanyoOS is the operating layer behind how we run your IT. Instead of reacting to problems, it continuously maintains a known-good state on every machine — applying your policies, verifying each change, and proving the result with a documented receipt. <a href="canyo-os/">See how CanyoOS works →</a>
+            CanyoOS is the IT management system we're building in-house to look after your computers. Instead of reacting to problems, it's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. <a href="canyo-os/">See how CanyoOS works →</a>
           </details>
           <details class="faq__item reveal">
             <summary>Will automation make changes to my systems without asking?<span class="faq__chev"></span></summary>
@@ -1062,12 +1062,12 @@
             Response time depends on severity. <strong>Response</strong> means a technician is actively working your issue — not an automated acknowledgment.
             <div class="faq__sev">
               <div class="faq__sev-row">
-                <span class="faq__sev-badge mono">SEV 1 — CRITICAL</span>
+                <span class="faq__sev-badge mono">CRITICAL</span>
                 <span class="faq__sev-time">15–30 min</span>
                 <span class="faq__sev-desc">Server down, security incident, network outage — anything stopping your team from working</span>
               </div>
               <div class="faq__sev-row">
-                <span class="faq__sev-badge mono">SEV 2 — STANDARD</span>
+                <span class="faq__sev-badge mono">STANDARD</span>
                 <span class="faq__sev-time">Within 3 hrs</span>
                 <span class="faq__sev-desc">Software issues, account problems, non-urgent hardware, general support requests</span>
               </div>
@@ -1076,15 +1076,15 @@
           </details>
           <details class="faq__item reveal">
             <summary>What happens if CANYO detects a problem before I do?<span class="faq__chev"></span></summary>
-            Remediation may begin automatically for known, low-risk issues. We investigate, document the result, and contact you before making any change that requires your approval.
+            We may start fixing known, low-risk issues automatically. We investigate, document the result, and contact you before making any change that requires your approval.
           </details>
           <details class="faq__item reveal">
-            <summary>What happens if an automated remediation fails?<span class="faq__chev"></span></summary>
+            <summary>What happens if an automatic fix doesn't work?<span class="faq__chev"></span></summary>
             If CanyoOS can't verify a fix, it stops and escalates to a human technician — never guessing or retrying blindly. You get a clear record of what was attempted and what comes next.
           </details>
           <details class="faq__item reveal">
             <summary>What if CANYO misses a response-time commitment?<span class="faq__chev"></span></summary>
-            If we miss a published SLA, we document what happened and apply a service credit or other agreed remedy. Specific terms are written into your service agreement, not hidden.
+            If we miss a promised response time, we document what happened and apply a service credit or other agreed remedy. Specific terms are written into your service agreement, not hidden.
           </details>
           <h3 class="faq__group reveal">Security &amp; Backups</h3>
           <details class="faq__item reveal">
@@ -1101,7 +1101,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>Does CANYO manage our passwords?<span class="faq__chev"></span></summary>
-            CANYO securely manages the credentials required to administer your environment. Access is protected through layered authentication, restricted connectivity, and least-privilege permissions. We do not provide personal or corporate password management tools.
+            CANYO securely manages the credentials required to administer your environment. Access is protected with multiple sign-in checks, restricted connections, and by giving each account only the access it needs. We do not provide personal or corporate password management tools.
           </details>
           <h3 class="faq__group reveal">Billing &amp; Contracts</h3>
           <details class="faq__item reveal">
@@ -1238,6 +1238,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
