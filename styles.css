@@ -2548,3 +2548,52 @@ p, li, h1, h2, h3, h4 { overflow-wrap: break-word; }
 .about__behind { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--border); }
 .about__behind .kicker { margin-bottom: 12px; }
 .about__behind p:not(.kicker) { color: var(--text-dim); font-weight: 300; font-size: 1.02rem; margin: 0; }
+
+/* ============================================================
+   Round 4 — audit polish: line length, surfaces, micro-interactions
+   ============================================================ */
+/* Comfortable reading measure on wide text blocks */
+.compliance__body p { max-width: 76ch; }
+.pricing__note { max-width: 88ch; }
+
+/* Compliance panel: replace the heavy 4px left stripe with the site's hairline
+   language and a quiet accent edge, matching the other editorial panels. */
+.compliance { position: relative; border-left: 1px solid var(--border); overflow: hidden; }
+.compliance::before {
+  content: ''; position: absolute; left: 0; top: 28px; bottom: 28px; width: 1px;
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  opacity: 0.7;
+}
+
+/* Silky, GPU-composited hover refinement */
+.card, .pillar-card, .stack-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition);
+}
+@media (hover: hover) {
+  .card:hover, .pillar-card:hover, .stack-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+}
+.btn { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), background var(--transition), border-color var(--transition), color 0.2s ease; }
+.btn:active { transform: translateY(0) scale(0.985); }
+.btn:focus-visible, .nav__links a:focus-visible, .theme-toggle:focus-visible, .card__link:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+
+/* Softer scroll reveal */
+.reveal { transform: translateY(18px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.visible { transform: none; }
+
+/* Link arrows: subtle forward slide on hover */
+@media (hover: hover) {
+  .footer__col a { transition: color 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .footer__col a:hover { transform: translateX(2px); }
+}
+
+/* FAQ rows: quiet hover */
+.faq__item summary { transition: color 0.2s ease; }
+@media (hover: hover) { .faq__item summary:hover { color: var(--accent); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .pillar-card, .stack-card, .btn, .reveal, .footer__col a { transition: none !important; }
+  .card:hover, .pillar-card:hover, .stack-card:hover, .btn:active, .footer__col a:hover { transform: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
