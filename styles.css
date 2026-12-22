@@ -2245,3 +2245,253 @@ p, li, h1, h2, h3, h4 { overflow-wrap: break-word; }
   .nav__links a.nav__cta { margin-left: 8px; padding-left: 14px; padding-right: 14px; }
   .nav__controls { width: auto; }
 }
+
+/* ============================================================
+   ROUND 3 — visual & layout polish
+   ============================================================ */
+
+/* Section kickers sit above their heading (they were inline-block and
+   ran into multi-line titles). */
+.kicker { display: block; width: fit-content; }
+.section--centered .kicker,
+.container[style*="text-align: center"] > .kicker,
+.container--narrow[style*="text-align: center"] > .kicker { margin-inline: auto; }
+
+/* Inside CANYO: four tool cards as a balanced 2x2 (was 3 + 1 orphan). */
+.cards.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+@media (min-width: 1280px) {
+  .cards.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cards.grid-4 { grid-template-columns: 1fr; }
+}
+.cards.grid-4 > .card,
+.cards.grid-3 > .card,
+.cards.grid-2 > .card { display: flex; flex-direction: column; }
+.cards.grid-4 > .card .card__tag,
+.cards.grid-3 > .card .card__tag { margin-top: auto; }
+.cards.grid-4 > .card p,
+.cards.grid-3 > .card p { margin-bottom: 18px; }
+
+/* Homepage services: 7 cards. Desktop 4 + 3 (last row centered),
+   tablet 2 per row with the last card centered, phone 1 column. */
+@media (min-width: 1181px) {
+  #services .cards {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  #services .cards > .card { grid-column: span 2; }
+  #services .cards > .card:nth-child(5) { grid-column: 2 / span 2; }
+}
+@media (min-width: 641px) and (max-width: 1180px) {
+  #services .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #services .cards > .card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 11px);
+    justify-self: center;
+  }
+}
+#services .cards > .card { display: flex; flex-direction: column; }
+#services .cards > .card .card__tag { margin-top: auto; }
+
+/* Homepage Operating Loop: 8 steps as a balanced 4 x 2 grid
+   (was 6 + 2). Tablet 2 x 4, phone 1 column. */
+.loop--boxed .loop__row--single {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.loop--boxed .loop__row--single .loop__step {
+  max-width: none; min-width: 0; width: auto;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 24px 16px;
+}
+.loop--boxed .loop__row--single .loop__arrow { display: none; }
+@media (max-width: 900px) {
+  .loop--boxed .loop__row--single { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 480px) {
+  .loop--boxed .loop__row--single { grid-template-columns: 1fr; }
+  .loop--boxed .loop__row--single .loop__step { max-width: none; }
+}
+
+/* ---------- Homepage: "The Difference" redesign ---------- */
+.diff .section__title { margin-bottom: 48px; }
+.diff__compare {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+  max-width: 1040px; margin: 0 auto;
+}
+.diff__panel {
+  position: relative; text-align: left;
+  border-radius: 20px; padding: 34px 34px 30px;
+  border: 1px solid var(--border-strong);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.diff__panel--before { background: transparent; border-style: dashed; }
+.diff__panel--canyo { background: #141419; border-color: #141419; box-shadow: 0 22px 50px -28px rgba(0,0,0,.55); }
+[data-theme="dark"] .diff__panel--canyo { background: #f4f4f6; border-color: #f4f4f6; box-shadow: 0 22px 50px -28px rgba(0,0,0,.8); }
+.diff__label { font-size: .72rem; font-weight: 700; letter-spacing: .18em; color: var(--text-faint); margin: 0; }
+.diff__line {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.22; margin: 0;
+  color: var(--text-dim);
+}
+.diff__panel--canyo .diff__line { color: #ffffff; }
+[data-theme="dark"] .diff__panel--canyo .diff__line { color: #0e0e13; }
+.diff__panel--canyo .diff__label { color: rgba(255,255,255,.62); }
+[data-theme="dark"] .diff__panel--canyo .diff__label { color: rgba(14,14,19,.6); }
+
+.diff__track {
+  margin-top: auto; padding-top: 18px;
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 10px;
+  border-top: 1px solid var(--border);
+}
+.diff__node { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--text-faint); }
+.diff__track-fill { height: 2px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--text-faint) 0 6px, transparent 6px 11px); opacity: .7; }
+.diff__track-label { font-size: .64rem; font-weight: 700; letter-spacing: .14em; color: var(--text-faint); white-space: nowrap; }
+.diff__node--early { background: #fff; border-color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.16); }
+[data-theme="dark"] .diff__node--early { background: #0e0e13; border-color: #0e0e13; box-shadow: 0 0 0 4px rgba(14,14,19,.14); }
+.diff__panel--canyo .diff__track { border-top-color: rgba(255,255,255,.16); }
+.diff__panel--canyo .diff__track-label { color: rgba(255,255,255,.72); }
+.diff__panel--canyo .diff__track-fill { background: linear-gradient(90deg, #fff, rgba(255,255,255,.35)); opacity: 1; }
+[data-theme="dark"] .diff__panel--canyo .diff__track { border-top-color: rgba(14,14,19,.14); }
+[data-theme="dark"] .diff__panel--canyo .diff__track-label { color: rgba(14,14,19,.7); }
+[data-theme="dark"] .diff__panel--canyo .diff__track-fill { background: linear-gradient(90deg, #0e0e13, rgba(14,14,19,.3)); }
+
+.diff__actions {
+  max-width: 1040px; margin: 22px auto 0;
+  border: 1px solid var(--border-strong); border-radius: 20px;
+  background: var(--surface); padding: 30px 34px 32px; text-align: left;
+}
+.diff__actions-lead { color: var(--text-dim); font-size: 1.02rem; line-height: 1.65; margin: 0 0 24px; max-width: 860px; }
+.diff__steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;
+}
+.diff__steps li {
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  padding: 16px 14px; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--bg);
+  font-size: .88rem; font-weight: 600; line-height: 1.35; color: var(--text);
+  min-height: 104px;
+}
+.diff__steps li:not(:last-child)::after {
+  content: ''; position: absolute; right: -9px; top: 50%; width: 6px; height: 6px;
+  border-top: 1.5px solid var(--text-faint); border-right: 1.5px solid var(--text-faint);
+  transform: translateY(-50%) rotate(45deg); z-index: 1;
+}
+.diff__num { font-size: .7rem; font-weight: 700; letter-spacing: .14em; color: var(--text-faint); }
+.diff__quote { margin: 34px auto 0; max-width: 1040px; }
+
+@media (max-width: 1024px) {
+  .diff__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .diff__steps li { min-height: 0; }
+  .diff__steps li:nth-child(3)::after { display: none; }
+}
+@media (max-width: 760px) {
+  .diff__compare { grid-template-columns: 1fr; }
+  .diff__panel { padding: 26px 22px 24px; }
+  .diff__actions { padding: 24px 20px 22px; }
+}
+@media (max-width: 520px) {
+  .diff__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diff__steps li::after { display: none !important; }
+  .diff__track { grid-template-columns: auto 1fr; row-gap: 6px; }
+  .diff__track-fill { display: none; }
+}
+
+/* ---------- Homepage: CanyoOS highlight (replaces the 8-box Operating Loop row) ---------- */
+.osx__card {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center;
+  border: 1px solid var(--border-strong); border-radius: 28px;
+  background: var(--surface); padding: 56px 56px;
+  box-shadow: 0 30px 70px -50px rgba(0,0,0,.5);
+  position: relative; overflow: hidden;
+}
+.osx__card::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--text);
+  opacity: .85;
+}
+.osx .section__title { margin-bottom: 22px; text-align: left; }
+.osx .section__title::after { display: none; }
+.osx .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.osx__soon { padding: 3px 9px; border: 1px solid var(--border-strong); border-radius: 999px; letter-spacing: .14em; }
+.osx__lead { color: var(--text-dim); font-size: 1.04rem; line-height: 1.7; margin: 0 0 16px; max-width: 600px; }
+.osx__note { font-weight: 700; margin: 0 0 28px; }
+.osx__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.osx__flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.osx__flow li {
+  display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start;
+  padding: 18px 20px; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--bg);
+}
+.osx__num {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+  background: var(--text); color: var(--bg);
+}
+.osx__flow h3 { font-size: 1.08rem; margin: 0 0 4px; }
+.osx__flow p { margin: 0; color: var(--text-dim); font-size: .9rem; line-height: 1.5; }
+@media (max-width: 960px) {
+  .osx__card { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; }
+}
+@media (max-width: 560px) {
+  .osx__card { padding: 32px 20px; border-radius: 22px; }
+  .osx__actions .btn { width: 100%; }
+  .osx__flow li { grid-template-columns: 40px 1fr; padding: 14px 14px; }
+  .osx__num { width: 38px; height: 38px; }
+}
+
+/* Difference: mobile timeline cleanup */
+@media (max-width: 520px) {
+  .diff__track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .diff__track-label { white-space: normal; }
+}
+
+/* Difference header: centered like the surrounding homepage sections */
+.diff > .container > .kicker { margin-inline: auto; }
+.diff > .container > .section__title { display: block; text-align: center; }
+
+/* Stack page: last card (CISO Assistant) spans the row instead of sitting alone as an orphan */
+.stack-card--wide { grid-column: 1 / -1; }
+@media (min-width: 801px) {
+  .stack-card--wide { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 28px; align-items: start; }
+  .stack-card--wide .stack-card__head { margin-bottom: 0; }
+}
+
+/* Blog index: feature the published post instead of an empty "coming soon" card */
+.blog-feature {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px;
+  padding: 34px 36px; position: relative; overflow: hidden;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.blog-feature::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--text); opacity: .85; }
+.blog-feature:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.blog-feature__meta { display: flex; gap: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .16em; color: var(--text-faint); margin-bottom: 12px; }
+.blog-feature__title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0 0 12px; letter-spacing: -0.02em; }
+.blog-feature__excerpt { color: var(--text-dim); line-height: 1.7; margin: 0 0 18px; }
+.blog-feature__more { color: var(--text-faint); font-size: .92rem; margin: 22px 0 0; text-align: center; }
+@media (max-width: 560px) { .blog-feature { padding: 26px 22px; } }
+
+/* ---------- Round 3 follow-up fixes ---------- */
+/* Stack page: an older rule made each card a horizontal flex row, squeezing
+   the text into a narrow right-hand column. Stack head above body instead. */
+.stack-grid > .stack-card { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+@media (min-width: 801px) {
+  .stack-grid > .stack-card--wide,
+  .stack-grid > .stack-card--featured { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 28px; align-items: start; }
+  .stack-grid > .stack-card--wide .stack-card__head,
+  .stack-grid > .stack-card--featured .stack-card__head { margin-bottom: 0; }
+}
+
+/* Inside CANYO "If You Remember Nothing Else": four principles as a balanced
+   2x2 (was 3 + 1 stretched orphan). */
+.pillar__grid.pillar__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .pillar__grid.pillar__grid--four { grid-template-columns: 1fr; }
+}
