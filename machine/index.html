@@ -23,15 +23,11 @@
 <meta name="twitter:image" content="https://canyo.net/assets/og-image.png">
 <meta name="author" content="CANYO LLC">
 <!-- Favicons: default dark (Google), light-mode swap -->
-<link rel="icon" type="image/png" href="../assets/favicon-dark.png" sizes="512x512">
-<link rel="icon" type="image/png" href="../assets/favicon-light.png" sizes="512x512" media="(prefers-color-scheme: light)">
-<link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 24x24 32x32 48x48">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"The CANYO Machine","url":"https://canyo.net/machine/","description":"An interactive simulation of a day in managed IT — auto-remediation, secure file restore, AI ticketing, and human escalation.","isPartOf":{"@type":"WebSite","name":"CANYO","url":"https://canyo.net/"},"about":{"@type":"Organization","name":"CANYO LLC","url":"https://canyo.net/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://canyo.net/"},{"@type":"ListItem","position":2,"name":"The CANYO Machine","item":"https://canyo.net/machine/"}]}}
+{"@context":"https://schema.org","@type":"WebPage","name":"The CANYO Machine","url":"https://canyo.net/machine/","description":"An interactive simulation of a day in managed IT — auto-remediation, secure file restore, AI ticketing, and human escalation.","isPartOf":{"@type":"WebSite","name":"CANYO","url":"https://canyo.net/"},"about":{"@type":"Organization","@id":"https://canyo.net/#organization","name":"CANYO LLC","url":"https://canyo.net/","sameAs":["https://github.com/CANYO-IT"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://canyo.net/"},{"@type":"ListItem","position":2,"name":"The CANYO Machine","item":"https://canyo.net/machine/"}]}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"The CANYO Machine","url":"https://canyo.net/machine/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free interactive game simulating a day of managed IT at CANYO: watch routine problems auto-remediate, restore an encrypted file through least-privilege access, and work a ticket queue where AI handles repetitive tasks, humans handle judgment calls, and you handle the hands-on fixes.","creator":{"@type":"Organization","name":"CANYO LLC","url":"https://canyo.net/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"The CANYO Machine","url":"https://canyo.net/machine/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free interactive game simulating a day of managed IT at CANYO: watch routine problems auto-remediate, restore an encrypted file through least-privilege access, and work a ticket queue where AI handles repetitive tasks, humans handle judgment calls, and you handle the hands-on fixes.","creator":{"@type":"Organization","@id":"https://canyo.net/#organization","name":"CANYO LLC","url":"https://canyo.net/","sameAs":["https://github.com/CANYO-IT"]}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -300,7 +296,50 @@ input{font-family:var(--fm)}
   .priv{margin-top:7px}
   .stepsdots{margin-top:9px}
 }
+
+/* ============ COPY PILLS + LAYER FEEDBACK ============ */
+.field .given{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--fm)}
+.field .given b{font-size:11px;letter-spacing:.06em;user-select:all;-webkit-user-select:all}
+.copybtn{display:inline-flex;align-items:center;gap:5px;margin-left:2px;padding:3px 8px;border:1px solid var(--line2);border-radius:99px;background:transparent;color:var(--dim);font-family:var(--fm);font-size:8.5px;font-weight:700;letter-spacing:.14em;line-height:1.3;transition:color .15s,border-color .15s,transform .12s}
+.copybtn:hover{color:var(--ink);border-color:var(--ink)}
+.copybtn:active{transform:scale(.94)}
+.copybtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.copybtn.ok{color:var(--ok);border-color:var(--ok)}
+.copybtn svg{width:10px;height:10px;flex:none}
+.kbdhint{font-family:var(--fm);font-size:8.5px;letter-spacing:.14em;color:var(--faint);text-align:center;margin-top:9px}
+.kbdhint kbd{font-family:inherit;border:1px solid var(--line2);border-bottom-width:2px;border-radius:3px;padding:0 4px;color:var(--dim)}
+.card.cleared{animation:cleared .42s cubic-bezier(.22,1,.36,1)}
+@keyframes cleared{0%{transform:scale(1)}35%{transform:scale(.985)}100%{transform:scale(1)}}
+.card.cleared .card__head .d:first-child{background:var(--ok)}
+#layerFx{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;pointer-events:none}
+#layerFx.on{display:flex}
+#layerFx .fx{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 30px;border:1px solid var(--line2);border-radius:12px;background:rgba(18,18,22,.92);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:fxin .9s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes fxin{0%{opacity:0;transform:translateY(8px) scale(.96)}18%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px) scale(.98)}}
+#layerFx svg{width:34px;height:34px;color:var(--ok)}
+#layerFx .shackle{transform-origin:15px 11px;animation:unlock .45s .12s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes unlock{to{transform:translateY(-3px) rotate(-18deg)}}
+#layerFx .lbl{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--ink)}
+#layerFx .sub{font-family:var(--fm);font-size:8.5px;letter-spacing:.18em;color:var(--dim);margin-top:-6px}
+#runTimer{font-family:var(--fm);font-size:9px;letter-spacing:.18em;color:var(--dim);padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:rgba(10,10,12,.6);font-variant-numeric:tabular-nums;display:none}
+#runTimer.on{display:inline-block}
+#flash .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:26px auto 0;max-width:460px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--line)}
+#flash .stats div{background:var(--bg2);padding:16px 12px}
+#flash .stats b{display:block;font-family:var(--fm);font-weight:700;font-size:clamp(16px,3vw,22px);color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#flash .stats span{display:block;font-family:var(--fm);font-size:8.5px;letter-spacing:.2em;color:var(--dim);margin-top:6px}
+@media (max-width:420px){#flash .stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card.cleared,#layerFx .fx,#layerFx .shackle{animation:none!important}#layerFx .fx{opacity:1}}
 </style>
+  <!-- Favicons. CANYO badge: solid black circle with the silver faceted C, transparent outside the circle.
+       Square multiples of 48px (48/96/192) plus /favicon.ico for Google Search. -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=6">
+  <link rel="icon" href="../favicon.ico?v=6" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" href="../assets/favicon-48.png?v=6" sizes="48x48">
+  <link rel="icon" type="image/png" href="../assets/favicon-96.png?v=6" sizes="96x96">
+  <link rel="icon" type="image/png" href="../assets/favicon-192.png?v=6" sizes="192x192">
+  <link rel="icon" type="image/png" href="../assets/favicon-512.png?v=6" sizes="512x512">
+  <link rel="icon" type="image/png" href="../assets/favicon-dark.png?v=6" sizes="512x512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../assets/favicon-dark-32.png?v=6" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=6" sizes="180x180">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -317,7 +356,7 @@ input{font-family:var(--fm)}
 <!-- top chrome -->
 <div id="chrome">
   <div class="logo"><img src="../assets/canyo-logo-white.png" alt="CANYO"><span class="who">OPS&nbsp;CONSOLE</span></div>
-  <div id="chromeRight">
+  <div id="chromeRight"><span id="runTimer" aria-label="Elapsed time">00:00</span>
     <a class="homebtn" href="../" title="Back to canyo.net">← HOME</a>
   </div>
 </div>
@@ -349,11 +388,12 @@ input{font-family:var(--fm)}
     <div class="card__body">
       <div class="ctitle">Sign in</div>
       <p class="csub">Enter the demo credentials shown. (Not real — just type them exactly.)</p>
-      <div class="field"><label>USERNAME</label><input id="u1" autocomplete="off" spellcheck="false"><div class="given">use: <b>tech</b></div></div>
-      <div class="field"><label>PASSWORD</label><input id="p1" type="text" maxlength="7" autocomplete="off" spellcheck="false"><div class="given">use: <b id="gpass">k7#x2Qm</b></div></div>
+      <div class="field"><label>USERNAME</label><input id="u1" autocomplete="off" spellcheck="false"><div class="given">use: <b>tech</b> <button type="button" class="copybtn" data-copy="tech" aria-label="Copy username"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>COPY</span></button></div></div>
+      <div class="field"><label>PASSWORD</label><input id="p1" type="text" maxlength="7" autocomplete="off" spellcheck="false"><div class="given">use: <b id="gpass">k7#x2Qm</b> <button type="button" class="copybtn" data-copy="k7#x2Qm" aria-label="Copy password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>COPY</span></button></div></div>
       <div class="priv"><span>🔒</span><span>These are fake demo credentials. Nothing is recorded or transmitted.</span></div>
       <div class="err" id="e1"></div>
       <button class="btn" id="b1">CONTINUE</button>
+      <div class="kbdhint">PRESS <kbd>ENTER</kbd> TO CONTINUE · PASTE WORKS TOO</div>
       <div class="stepsdots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
     </div>
   </div>
@@ -365,10 +405,11 @@ input{font-family:var(--fm)}
     <div class="card__body">
       <div class="ctitle">Two-factor check</div>
       <p class="csub">A code was "sent to your device." Type it below.</p>
-      <div class="field"><label>6-DIGIT CODE</label><input id="p2" inputmode="numeric" maxlength="6" autocomplete="off"><div class="given">use: <b id="g2fa">482 916</b></div></div>
+      <div class="field"><label>6-DIGIT CODE</label><input id="p2" inputmode="numeric" maxlength="12" autocomplete="one-time-code"><div class="given">use: <b id="g2fa">482916</b> <button type="button" class="copybtn" data-copy="482916" aria-label="Copy 2FA code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>COPY</span></button></div></div>
       <div class="priv"><span>🔒</span><span>Demo only — this code is not real and is not stored.</span></div>
       <div class="err" id="e2"></div>
       <button class="btn" id="b2">VERIFY</button>
+      <div class="kbdhint">PRESS <kbd>ENTER</kbd> TO VERIFY · SPACES ARE IGNORED</div>
       <div class="stepsdots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
     </div>
   </div>
@@ -380,10 +421,11 @@ input{font-family:var(--fm)}
     <div class="card__body">
       <div class="ctitle">Open the console</div>
       <p class="csub">One last key for the ops console itself — CANYO layers access so no single login opens everything.</p>
-      <div class="field"><label>CONSOLE KEY</label><input id="p3" maxlength="7" autocomplete="off" spellcheck="false"><div class="given">use: <b id="gkey">Q9#m2Lz</b></div></div>
+      <div class="field"><label>CONSOLE KEY</label><input id="p3" maxlength="7" autocomplete="off" spellcheck="false"><div class="given">use: <b id="gkey">Q9#m2Lz</b> <button type="button" class="copybtn" data-copy="Q9#m2Lz" aria-label="Copy console key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>COPY</span></button></div></div>
       <div class="priv"><span>🔒</span><span>Demo only — nothing you enter leaves this page.</span></div>
       <div class="err" id="e3"></div>
       <button class="btn" id="b3">ENTER CONSOLE</button>
+      <div class="kbdhint">PRESS <kbd>ENTER</kbd> TO ENTER</div>
       <div class="stepsdots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
     </div>
   </div>
@@ -470,6 +512,7 @@ input{font-family:var(--fm)}
 <div id="term"></div>
 <div id="toast"></div>
 <div id="flash"></div>
+<div id="layerFx" aria-live="polite"></div>
 
 <script>
 'use strict';
@@ -607,28 +650,57 @@ function openM(id){['m0','m1','m2','m3'].forEach(function(m){el(m).classList.tog
 /* m0 -> show connect button top-right */
 el('vpnWrap').style.display='block';
 el('vpnBtn').addEventListener('click',function(){
-  el('vpnWrap').style.display='none';
+  el('vpnWrap').style.display='none';startRunTimer();
   termRun(['> opening secure tunnel (WireGuard)','> verifying device posture','[OK] CONNECTED · ENCRYPTED'],function(){ openM('m1'); el('u1').focus(); });
 });
-function bad(id,msg,inp){var e=el(id);e.textContent=msg;var c=e.closest('.card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');el(inp).select();}
+function bad(id,msg,inp){attempts++;var e=el(id);e.textContent=msg;var c=e.closest('.card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');el(inp).select();}
 el('b1').addEventListener('click',function(){
   var u=el('u1').value.trim().toLowerCase(),p=el('p1').value.trim();
   if(u!=='tech')return bad('e1','That doesn\u2019t match. It should be \u201ctech\u201d.','u1');
   if(p!=='k7#x2Qm')return bad('e1','That doesn\u2019t match. The password is \u201ck7#x2Qm\u201d.','p1');
-  el('e1').textContent='';openM('m2');el('p2').focus();
+  el('e1').textContent='';layersCleared=1;layerCleared(el('m1'),'LAYER 1 / 3 CLEARED','IDENTITY VERIFIED',function(){openM('m2');el('p2').focus();});
 });
 el('b2').addEventListener('click',function(){
   var c=el('p2').value.replace(/\s/g,'');
   if(c!=='482916')return bad('e2','That doesn\u2019t match. The code is \u201c482916\u201d.','p2');
-  el('e2').textContent='';openM('m3');el('p3').focus();
+  el('e2').textContent='';layersCleared=2;layerCleared(el('m2'),'LAYER 2 / 3 CLEARED','TWO-FACTOR VERIFIED',function(){openM('m3');el('p3').focus();});
 });
 el('b3').addEventListener('click',function(){
   var k=el('p3').value.trim();
   if(k!=='Q9#m2Lz')return bad('e3','That doesn\u2019t match. The key is \u201cQ9#m2Lz\u201d.','p3');
-  el('e3').textContent='';openM(null);
-  enterApp();
+  el('e3').textContent='';layersCleared=3;layerCleared(el('m3'),'LAYER 3 / 3 CLEARED','ACCESS GRANTED',function(){openM(null);enterApp();});
 });
-['u1','p1'].forEach(function(i){el(i).addEventListener('keydown',function(e){if(e.key==='Enter')el('b1').click();});});
+['u1','p1','p2','p3'].forEach(function(i){
+  var inp=el(i);
+  inp.addEventListener('input',function(){var v=inp.value.replace(/\s+/g,'');if(v!==inp.value){var pos=inp.selectionStart;inp.value=v;try{inp.setSelectionRange(pos,pos);}catch(e){}}});
+  inp.addEventListener('paste',function(){setTimeout(function(){inp.value=inp.value.replace(/\s+/g,'');},0);});
+});
+/* one-click copy pills */
+document.querySelectorAll('.copybtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.dataset.copy;
+    function done(){var sp=b.querySelector('span');sp.textContent='COPIED';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(function(){sp.textContent='COPY';b.classList.remove('ok');},1400);
+      var target={tech:'u1','k7#x2Qm':'p1','482916':'p2','Q9#m2Lz':'p3'}[v];
+      if(target){var t=el(target);if(!t.value){t.focus();}}}
+    function fallback(){var ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,fallback);}else fallback();
+  });
+});
+
+/* ---- run stats + layer-cleared feedback ---- */
+var runStart=0,runTimerIv=null,attempts=0,layersCleared=0,authDoneAt=0;
+function fmtT(ms){var s=Math.floor(ms/1000);var m=Math.floor(s/60);s=s%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function startRunTimer(){if(runStart)return;runStart=Date.now();var t=el('runTimer');t.classList.add('on');runTimerIv=setInterval(function(){t.textContent=fmtT(Date.now()-runStart);},500);}
+function layerCleared(modal,label,sub,next){
+  var card=modal.querySelector('.card');card.classList.remove('cleared');void card.offsetWidth;card.classList.add('cleared');
+  var fx=el('layerFx');
+  fx.innerHTML='<div class="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/></svg><div class="lbl">'+label+'</div><div class="sub">'+sub+'</div></div>';
+  fx.classList.remove('on');void fx.offsetWidth;fx.classList.add('on');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){fx.classList.remove('on');next();},reduce?250:720);
+}
+el('u1').addEventListener('keydown',function(e){if(e.key==='Enter'){if(!el('p1').value){el('p1').focus();}else el('b1').click();}});
+el('p1').addEventListener('keydown',function(e){if(e.key==='Enter')el('b1').click();});
 el('p2').addEventListener('keydown',function(e){if(e.key==='Enter')el('b2').click();});
 el('p3').addEventListener('keydown',function(e){if(e.key==='Enter')el('b3').click();});
 
@@ -666,6 +738,7 @@ document.querySelectorAll('.pipeline-node').forEach(function(n){
 });
 
 function enterApp(){
+  authDoneAt=Date.now();
   el('app').classList.add('on');
   toast('Connected. The machine is already working — watch the right side.');
   startAutoFeed();
@@ -951,7 +1024,10 @@ function finishTicket(t,msg){
   setObjective('Work your queue', done+' of '+total+' tickets done. '+(total-done===0?'Queue clear — that\'s the goal.':(total-done)+' to go.'), Math.round(done/total*100));
   if(done>=total){
     setTimeout(function(){
-      el('flash').innerHTML='<div class="big">QUEUE CLEAR.</div><div class="sm">THE MACHINE HANDLED THE ROUTINE.<br>AI HANDLED THE REPETITIVE.<br>HUMANS HANDLED THE JUDGMENT.<br><br>THAT\'S THE JOB.<br><br><a href="../" style="color:var(--ink)">← BACK TO CANYO.NET</a></div>';
+      var now=Date.now();clearInterval(runTimerIv);if(runStart)el('runTimer').textContent=fmtT(now-runStart);
+      var stats='<div class="stats"><div><b>'+(runStart?fmtT(now-runStart):'—')+'</b><span>TOTAL TIME</span></div><div><b>'+(authDoneAt&&runStart?fmtT(authDoneAt-runStart):'—')+'</b><span>ACCESS LAYERS</span></div><div><b>'+done+'/'+total+'</b><span>TICKETS CLEARED</span></div></div>'+
+        '<div class="sm" style="margin-top:12px">'+(attempts===0?'CLEAN RUN · NO FAILED ATTEMPTS':attempts+' FAILED ATTEMPT'+(attempts===1?'':'S')+' ALONG THE WAY')+'</div>';
+      el('flash').innerHTML='<div class="big">QUEUE CLEAR.</div>'+stats+'<div class="sm">THE MACHINE HANDLED THE ROUTINE.<br>AI HANDLED THE REPETITIVE.<br>HUMANS HANDLED THE JUDGMENT.<br><br>THAT\'S THE JOB.<br><br><a href="../" style="color:var(--ink)">← BACK TO CANYO.NET</a></div>';
       el('flash').classList.add('on');
     },700);
   }

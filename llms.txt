@@ -5,21 +5,21 @@
 ## Company
 
 - [About](https://canyo.net/about/): Full founder story — Samuel Glenn, U.S. Army veteran; "good IT is IT you don't notice"; intentionally-small accountability model; core pillars
-- [Process](https://canyo.net/process/): Free assessment, stabilize, manage, report & review
-- [Services](https://canyo.net/services/): 24/7 monitoring & maintenance, remote & on-site support, backup & recovery, security & compliance, IT documentation & asset management, new-hire onboarding, health reports & reviews
-- [Pricing](https://canyo.net/pricing/): $200/user up to 10 users; $2,000 base + $150/user beyond 10; annual service agreements
-- [Stack](https://canyo.net/stack/): Full technology stack with role, benefit, and outage notes for each tool(https://canyo.net/pricing/): $200/user up to 10 users; $2,000 base + $150/user beyond 10; annual service agreements
-- [FAQ](https://canyo.net/faq/): 23 questions covering monitoring, backups, security, pricing, compliance, remote access, and more
-- [Reviews](https://canyo.net/reviews/): Early feedback, 5.0 rated on Google
-- [Contact](https://canyo.net/contact/): contact@canyo.net, +1-520-336-7521
+- [Process](https://canyo.net/#process): Free assessment, stabilize, manage, report & review
+- [Services](https://canyo.net/#services): 24/7 monitoring & maintenance, remote & on-site support, backup & recovery, security & compliance, IT documentation & asset management, new-hire onboarding, health reports & reviews
+- [Pricing](https://canyo.net/#pricing): $200/user up to 10 users; $2,000 base + $150/user beyond 10; annual service agreements
+- [Stack](https://canyo.net/stack/): Full technology stack with role, benefit, and outage notes for each tool
+- [FAQ](https://canyo.net/#faq): 23 questions covering monitoring, backups, security, pricing, compliance, remote access, and more
+- [Reviews](https://canyo.net/#reviews): Early feedback, 5.0 rated on Google
+- [Contact](https://canyo.net/#contact): contact@canyo.net, +1-520-336-7521
 - [Inside CANYO](https://canyo.net/inside-canyo/): Technical deep-dive — least privilege, defense in depth, verification over trust, isolation by default, layered access model, incident response, reversible-first operations
-- [CanyoOS](https://canyo.net/canyo-os/): CANYO's proprietary, vertically integrated operating layer for managed security — observe, decide, authorize, act, verify, escalate. Operated exclusively by CANYO.
+- [CanyoOS](https://canyo.net/canyo-os/): Coming soon. CanyoOS is the IT management system CANYO is building in-house to catch everyday computer problems early, keep Windows, Mac, and Linux devices fast, secure, updated, and backed up, give business owners clear plain-English monthly summaries, and bring in CANYO engineers whenever a real person is needed.
 - [Blog](https://canyo.net/blog/): Build progress, field notes, and updates from CANYO
 - [The CANYO Machine](https://canyo.net/machine/): Interactive game simulating a day in managed IT — background auto-remediation, secure least-privilege file restore, AI-handled tickets, human escalation for judgment calls, hands-on manual fixes. Demonstrates CANYO's real operating model.
 
 ## Technology Stack
 
-- CanyoOS: CANYO's own vertically integrated, custom-built RMM — monitoring, management, security, and automation built to work as one system. Operated internally by CANYO (not end-user software).
+- CanyoOS (coming soon): CANYO's own in-house IT management system, built so monitoring, maintenance, security, and automation work together as one system. Run by CANYO for its clients (not software clients log into).
 - Guardz: AI-native managed detection and response (MDR) with SentinelOne EDR
 - Tailscale: Zero-trust remote access, SOC 2 Type II certified platform, WireGuard-based
 - Restic: Encrypted, deduplicated, snapshot-based backup engine
@@ -56,3 +56,35 @@
 - Clutch: https://clutch.co/profile/canyo
 - Goodfirms: https://www.goodfirms.co/company/canyo-llc
 - GitHub: https://github.com/CANYO-IT
+
+## CanyoOS (Coming Soon) — Key Facts
+
+- What it is: CanyoOS is the IT management system CANYO is building in-house. It is designed to watch over a business's computers, catch everyday problems early, handle safe routine fixes automatically, and bring in a CANYO engineer whenever a real person is needed.
+- Status: Coming soon. No launch date has been announced. CANYO provides managed IT services today.
+- Who builds it: CANYO, a veteran-owned managed IT provider in Tucson, Arizona, designing it specifically for small and medium-sized businesses rather than relabeling a generic IT tool.
+- Who runs it: CANYO's team, on behalf of its managed IT clients. Clients do not need to install, configure, or learn anything.
+- Two-tier safety model: Tier 1, safe routine maintenance (routine updates, restarting stuck services or apps, clearing temporary files, backup checks, common printer and app fixes) can run automatically. Tier 2, sensitive or irreversible actions (deleting user files, changing accounts or permissions, changing security settings, restoring from backup, major changes) always stop for a CANYO engineer.
+- Accountability: Every action is logged. If an automatic fix cannot be confirmed, it stops and goes to a person instead of retrying blindly. When in doubt, CanyoOS asks a human.
+- Platforms: Windows, Mac, and Linux, supported equally from day one.
+- Care cycle: Watch, Spot, Check permission, Plan, Fix, Double-check, Write it down, Ask a person.
+- Reporting: Plain-English monthly summaries for business owners, backed by a recorded history that is ready if an auditor or insurer asks.
+- Learn more: https://canyo.net/canyo-os/
+
+## Site Pages
+
+- [Home](https://canyo.net/): Overview of CANYO's managed IT services, operating loop, stack, pricing, FAQ, reviews, and free assessment request
+- [Services](https://canyo.net/services/): CANYO's managed IT services (redirects to the Services section on the homepage)
+- [CanyoOS](https://canyo.net/canyo-os/): Coming soon — CANYO's in-house IT management system, explained in plain English
+- [About](https://canyo.net/about/): CANYO's founder story and approach
+- [Inside CANYO](https://canyo.net/inside-canyo/): How CANYO designs and operates its own infrastructure
+- [Blog](https://canyo.net/blog/): Build progress, field notes, and updates from CANYO
+- [Introducing CanyoOS](https://canyo.net/blog/posts/introducing-canyoos): Blog post introducing CanyoOS
+- [Stack](https://canyo.net/stack/): The technology stack CANYO uses, with the role of each tool
+- [The CANYO Machine](https://canyo.net/machine/): Interactive demo of a day in managed IT
+- [Privacy Policy](https://canyo.net/legal/privacy-policy.html): How CANYO handles website and client information
+- [Terms of Service](https://canyo.net/legal/terms-of-service.html): Terms governing use of the CANYO website and services
+
+## Engineering & GitHub
+
+- [CANYO LLC on GitHub](https://github.com/CANYO-IT): CANYO LLC's public GitHub organization, home to its engineering repositories and public tools
+- [canyo.net website source](https://github.com/CANYO-IT/canyo.net): The public source code for this website, linked from the site footers as "This website is open source"

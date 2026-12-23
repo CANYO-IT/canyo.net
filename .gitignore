@@ -24,3 +24,9 @@ credentials/
 
 # Local virtual environment
 .venv/
+
+# Screenshot / preview leftovers
+preview_*.png
+verify_*.png
+tmp_*.png
+*.bak.*

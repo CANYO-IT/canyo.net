@@ -63,6 +63,13 @@
   if (!burger || !links) return;
 
   var scrollY = 0;
+  burger.setAttribute('aria-controls', 'navLinks');
+  var backdrop = document.createElement('div');
+  backdrop.className = 'nav__backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(backdrop);
+  backdrop.addEventListener('click', function () { setMenuOpen(false); });
+
   function setMenuOpen(open) {
     var currentlyOpen = links.classList.contains('open');
     if (open === currentlyOpen) return;
@@ -71,13 +78,13 @@
     burger.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
+    backdrop.classList.toggle('show', open);
 
     if (open) {
       scrollY = window.scrollY;
       document.body.style.position = 'fixed';
       document.body.style.top = '-' + scrollY + 'px';
       document.body.style.width = '100%';
-      burger.focus();
     } else {
       document.body.style.position = '';
       document.body.style.top = '';
@@ -114,7 +121,7 @@
   });
 
   // Reset menu when crossing the mobile breakpoint
-  var mq = window.matchMedia('(min-width: 861px)');
+  var mq = window.matchMedia('(min-width: 1181px)');
   function onMqChange() { if (mq.matches) setMenuOpen(false); }
   if (mq.addEventListener) mq.addEventListener('change', onMqChange);
   else if (mq.addListener) mq.addListener(onMqChange);

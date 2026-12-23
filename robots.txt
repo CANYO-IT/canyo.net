@@ -5,7 +5,8 @@ User-agent: *
 Allow: /
 Disallow: /legal/*.bak*
 Disallow: /machine/login
-Disallow: /assets/*
+# Note: /assets/ is intentionally crawlable so Google can fetch favicons, logos, and images.
+Allow: /assets/
 
 # AI crawlers — allow indexing, disallow training
 User-agent: GPTBot

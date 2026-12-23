@@ -56,7 +56,7 @@
       "name": "CANYO LLC",
       "legalName": "CANYO LLC",
       "url": "https://canyo.net",
-      "logo": "https://canyo.net/assets/canyo-logo-white.png",
+      "logo": "https://canyo.net/assets/canyo-logo-square.png",
       "image": "https://canyo.net/assets/og-image.png",
       "alternateName": ["CANYO", "CANYO IT", "CANYO IT Systems & Management"],
       "description": "Veteran-owned managed IT services provider serving businesses in Tucson and Southern Arizona. 24/7 monitoring, cybersecurity, backup and recovery, compliance support, and on-site support with flat-rate monthly pricing.",
@@ -185,6 +185,17 @@
       "publisher": {"@id": "https://canyo.net/#organization"}
     },
     {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://canyo.net/#website-source",
+      "name": "canyo.net website source code",
+      "description": "The public source code for the CANYO LLC website, canyo.net, published by CANYO LLC on GitHub.",
+      "codeRepository": "https://github.com/CANYO-IT/canyo.net",
+      "url": "https://github.com/CANYO-IT/canyo.net",
+      "isPartOf": {"@id": "https://canyo.net/#website"},
+      "author": {"@id": "https://canyo.net/#organization"},
+      "publisher": {"@id": "https://canyo.net/#organization"}
+    },
+    {
       "@type": "WebPage",
       "@id": "https://canyo.net/#webpage",
       "url": "https://canyo.net/",
@@ -217,18 +228,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
-  <!-- Favicons. The default (no media query) is the white mark on a dark panel: it is what
-       Google's favicon crawler reads and what shows in search results. Light mode swaps to the
-       black mark on a light panel via prefers-color-scheme. Dark UI keeps the white mark. -->
-  <link rel="icon" type="image/png" href="assets/favicon-dark.png" sizes="512x512">
-  <link rel="icon" type="image/png" href="assets/favicon-dark-32.png" sizes="32x32">
-  <link rel="icon" type="image/png" href="assets/favicon-dark-16.png" sizes="16x16">
-  <link rel="icon" type="image/png" href="assets/favicon-light.png" sizes="512x512" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="assets/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="assets/favicon-light-16.png" sizes="16x16" media="(prefers-color-scheme: light)">
-  <link rel="alternate icon" href="assets/favicon.ico" sizes="16x16 24x24 32x32 48x48">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=42">
+  <!-- Favicons. CANYO badge: solid black circle with the silver faceted C, transparent outside the circle.
+       Square multiples of 48px (48/96/192) plus /favicon.ico for Google Search. -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=6">
+  <link rel="icon" href="favicon.ico?v=6" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" href="assets/favicon-48.png?v=6" sizes="48x48">
+  <link rel="icon" type="image/png" href="assets/favicon-96.png?v=6" sizes="96x96">
+  <link rel="icon" type="image/png" href="assets/favicon-192.png?v=6" sizes="192x192">
+  <link rel="icon" type="image/png" href="assets/favicon-512.png?v=6" sizes="512x512">
+  <link rel="icon" type="image/png" href="assets/favicon-dark.png?v=6" sizes="512x512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="assets/favicon-dark-32.png?v=6" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6" sizes="180x180">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -271,7 +282,7 @@
       "name": "What is CanyoOS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CanyoOS is the operating layer behind how we run your IT. Instead of reacting to problems, it continuously maintains a known-good state on every machine — applying your policies, verifying each change, and proving the result with a documented receipt. <a href=\"canyo-os/\">See how CanyoOS works →</a>"
+        "text": "CanyoOS is the IT management system we're building in-house to look after your computers. Instead of reacting to problems, it's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. <a href=\"canyo-os/\">See how CanyoOS works →</a>"
       }
     },
     {
@@ -351,7 +362,7 @@
       "name": "How does my team work remotely without exposing our network?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We build secure remote access on Tailscale — a SOC 2 Type II–certified, WireGuard-based platform — with no exposed ports and no public attack surface. Your team reaches office systems from anywhere, encrypted end to end. It's part of your plan."
+        "text": "We build secure remote access on a private, encrypted network (Tailscale), with no remote-access door left open to the public internet. Your team reaches office systems from anywhere, encrypted end to end. It's part of your plan."
       }
     },
     {
@@ -383,7 +394,7 @@
       "name": "What happens if CANYO detects a problem before I do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Remediation may begin automatically for known, low-risk issues. We investigate, document the result, and contact you before making any change that requires your approval."
+        "text": "We may start fixing known, low-risk issues automatically. We investigate, document the result, and contact you before making any change that requires your approval."
       }
     },
     {
@@ -391,7 +402,7 @@
       "name": "Does CANYO manage our passwords?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CANYO securely manages the credentials required to administer your environment. Access is protected through layered authentication, restricted connectivity, and least-privilege permissions. We do not provide personal or corporate password management tools."
+        "text": "CANYO securely manages the credentials required to administer your environment. Access is protected with multiple sign-in checks, restricted connections, and by giving each account only the access it needs. We do not provide personal or corporate password management tools."
       }
     },
     {
@@ -438,7 +449,7 @@
 }
   </script>
 </head>
-<body>
+<body class="page-home">
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -446,7 +457,7 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#top" class="brand">
+      <a href="#main" class="brand">
         <img class="brand__logo brand__logo--mark logo-dark" src="assets/canyo-logo-white.png" alt="CANYO">
         <img class="brand__logo brand__logo--mark logo-light" src="assets/canyo-logo-black.png" alt="CANYO">
         <img class="brand__logo brand__logo--word logo-dark" src="assets/canyo-wordmark-white.png" alt="CANYO">
@@ -476,7 +487,7 @@
           <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -622,12 +633,6 @@
           </article>
         </div>
 
-        <div class="about__story-card reveal" style="margin-top: 50px;">
-          <p class="kicker mono">// POWERED BY CANYOOS</p>
-          <h3 style="font-size: 1.5rem; margin-bottom: 16px;">What Makes CANYO Different? <span class="accent">CanyoOS</span> <span class="card__tag mono" style="margin-left:8px;vertical-align:middle;">COMING SOON</span></h3>
-          <p>CanyoOS is the operating layer behind every CANYO managed environment. It continuously watches each device, detects when something is off, and fixes safe problems automatically — while escalating anything important to a real technician. Every action is recorded, so nothing happens without accountability.</p>
-          <a href="canyo-os/" class="card__link mono" style="margin-top: 18px;">SEE HOW CANYOOS WORKS →</a>
-        </div>
       </div>
     </section>
 
@@ -744,33 +749,72 @@
         <h2 class="section__title reveal">Operational Excellence.<br>No Surprises.</h2>
         <p class="reveal" style="color: var(--text-dim); margin: -30px auto 44px; max-width: 720px; font-size: 1.05rem; font-weight: 300;">Most IT support waits for something to break. CANYO was built to stop problems before they interrupt your business. The best IT is the kind your employees barely notice — everything just works. Backed by always-on automation, with one person accountable for every judgment call.</p>
 
-        <div class="about__story-card about__story-card--glow reveal">
-          <p class="kicker mono">// THE FOUNDER</p>
-          <div class="about__founder-row">
-            <img class="about__avatar" src="assets/samuel-glenn.jpg?v=1792448704" alt="Samuel Glenn, Founder of CANYO" width="56" height="56" loading="lazy">
-            <h3 class="about__founder">Samuel Glenn <span class="accent">| Founder</span></h3>
+        <div class="about__duo reveal">
+          <div class="about__duo-col">
+            <div class="about__duo-body">
+            <p class="kicker mono">// THE FOUNDER</p>
+            <div class="about__founder-row">
+              <img class="about__avatar" src="assets/samuel-glenn.jpg?v=1792448704" alt="Samuel Glenn, Founder of CANYO" width="56" height="56" loading="lazy">
+              <h3 class="about__founder">Samuel Glenn <span class="accent">|</span> Founder</h3>
+            </div>
+            <p>U.S. Army veteran. Software engineering background. CANYO is named after my son, Canyon — and built to be IT you don't notice: reliable, proactive, secure, and simple. No black box, no break/fix cycle.</p>
+            </div>
+            <a href="about/" class="card__link mono">READ: THE STORY BEHIND CANYO →</a>
           </div>
-          <p>U.S. Army veteran. Software engineering background. CANYO is named after my son, Canyon — and built to be IT you don't notice: reliable, proactive, secure, and simple. No black box, no break/fix cycle.</p>
-          <a href="about/" class="card__link mono" style="margin-top: 18px;">READ: THE STORY BEHIND CANYO →</a>
-        </div>
-
-        <div class="about__story-card about__story-card--glow reveal" id="inside-canyo" style="margin: 54px 0 0;">
-          <p class="kicker mono">// INSIDE CANYO</p>
-          <h3 style="font-size: 1.5rem; margin-bottom: 16px;">We Don't Just Tell You How We Operate. <span class="accent">We Show You.</span></h3>
-          <p>We build around four principles: <strong>least privilege</strong>, <strong>defense in depth</strong>, <strong>verification over trust</strong>, and <strong>isolation by default</strong>. Our own infrastructure uses layered access, restricted backup credentials, network isolation, and careful provisioning — the same standard we apply to the environments we manage. That operating discipline is what powers <a href="canyo-os/">CanyoOS</a>.</p>
-          <a href="inside-canyo/" class="card__link mono" style="margin-top: 18px;">READ: INSIDE CANYO — HOW CANYO ACTUALLY RUNS →</a>
+          <div class="about__duo-col" id="inside-canyo">
+            <div class="about__duo-body">
+            <p class="kicker mono">// INSIDE CANYO</p>
+            <h3 style="font-size: 1.5rem; margin-bottom: 16px;">We Don't Just Tell You How We Operate. <span class="accent">We Show You.</span></h3>
+            <p>We build around four principles: <strong>least privilege</strong> (only the access needed), <strong>defense in depth</strong> (several layers of protection), <strong>verification over trust</strong> (we test, we don't assume), and <strong>isolation by default</strong> (systems stay separated unless they need to connect). Our own infrastructure uses layered access, restricted backup credentials, network isolation, and careful provisioning — the same standard we apply to the environments we manage. That operating discipline is what powers <a href="canyo-os/">CanyoOS</a>.</p>
+            </div>
+            <a href="inside-canyo/" class="card__link mono">READ: INSIDE CANYO — HOW CANYO ACTUALLY RUNS →</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ THE DIFFERENCE ============ -->
-    <section class="section section--centered">
-      <div class="container container--narrow" style="text-align: center;">
+    <section class="section section--centered diff" id="difference">
+      <div class="container">
         <p class="kicker mono reveal">// THE DIFFERENCE</p>
         <h2 class="section__title reveal">The Difference Is What Happens<br><span class="accent">Before You Call</span></h2>
-        <p class="reveal" style="color: var(--text-dim); font-size: 1.05rem; margin-bottom: 14px; max-width: 720px; margin-inline: auto;">Traditional IT support starts when someone notices a problem. CANYO starts earlier.</p>
-        <p class="reveal" style="color: var(--text-dim); margin-bottom: 14px; max-width: 720px; margin-inline: auto;">We monitor the environment, detect abnormal conditions, automate what can safely be automated, contain threats when necessary, verify the result, and document what happened.</p>
-        <p class="bts-statement bts-statement--box reveal" style="margin-top: 34px;">The best ticket is the one your employee never has to open.</p>
+
+        <div class="diff__compare reveal">
+          <article class="diff__panel diff__panel--before">
+            <p class="diff__label mono">TRADITIONAL IT SUPPORT</p>
+            <p class="diff__line">Traditional IT support starts when someone notices a problem.</p>
+            <div class="diff__track" aria-hidden="true">
+              <span class="diff__node"></span>
+              <span class="diff__track-label mono">PROBLEM NOTICED</span>
+              <span class="diff__track-fill"></span>
+              <span class="diff__track-label mono">IT RESPONDS</span>
+            </div>
+          </article>
+          <article class="diff__panel diff__panel--canyo">
+            <p class="diff__label mono">THE CANYO APPROACH</p>
+            <p class="diff__line">CANYO starts earlier.</p>
+            <div class="diff__track diff__track--early" aria-hidden="true">
+              <span class="diff__node diff__node--early"></span>
+              <span class="diff__track-label mono">CANYO IS ALREADY WATCHING</span>
+              <span class="diff__track-fill"></span>
+              <span class="diff__track-label mono">BEFORE YOU CALL</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="diff__actions reveal">
+          <p class="diff__actions-lead">We monitor the environment, detect abnormal conditions, automate what can safely be automated, contain threats when necessary, verify the result, and document what happened.</p>
+          <ol class="diff__steps">
+            <li><span class="diff__num mono">01</span><span>Monitor the environment</span></li>
+            <li><span class="diff__num mono">02</span><span>Detect abnormal conditions</span></li>
+            <li><span class="diff__num mono">03</span><span>Automate what can safely be automated</span></li>
+            <li><span class="diff__num mono">04</span><span>Contain threats when necessary</span></li>
+            <li><span class="diff__num mono">05</span><span>Verify the result</span></li>
+            <li><span class="diff__num mono">06</span><span>Document what happened</span></li>
+          </ol>
+        </div>
+
+        <p class="bts-statement bts-statement--box diff__quote reveal">The best ticket is the one your employee never has to open.</p>
       </div>
     </section>
 
@@ -783,41 +827,34 @@
         <div class="cards" style="grid-template-columns: 1fr; text-align: left;">
           <article class="card reveal">
             <h3>What "Proactive" Looks Like</h3>
-            <p>A workstation's printing service stops unexpectedly. CANYO's monitoring detects the failure and creates a ticket. An approved remediation script attempts to restore the service. The result is verified automatically. If the problem falls outside the approved remediation process, the issue is escalated for further analysis and human intervention. The employee may never notice anything happened. That's proactive IT.</p>
+            <p>A workstation's printing service stops unexpectedly. CANYO's monitoring detects the failure and creates a ticket. An approved automatic fix tries to restart the service. The result is verified automatically. If the problem isn't one the automatic fix is approved to handle, the issue is escalated for further analysis and human intervention. The employee may never notice anything happened. That's proactive IT.</p>
             <span class="card__tag mono">REAL-WORLD EXAMPLE</span>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ CANYO OPERATING LOOP ============ -->
-    <section class="section section--alt section--centered">
-      <div class="container container--mid" style="text-align: center;">
-        <p class="kicker mono reveal">// HOW CANYOOS RUNS</p>
-        <h2 class="section__title reveal">The CANYO Operating Loop</h2>
-        <p class="reveal" style="color: var(--text-dim); margin: -30px auto 44px; max-width: 720px; font-size: 1.05rem; font-weight: 300;">One continuous loop. Watching, deciding, acting — on repeat, forever.</p>
-
-        <div class="loop loop--boxed reveal">
-          <div class="loop__row loop__row--single">
-            <div class="loop__step"><span class="loop__num mono">01</span><h4>Observe</h4><p>Every device continuously reports what's actually true about it.</p></div>
-            <div class="loop__arrow" aria-hidden="true">→</div>
-            <div class="loop__step"><span class="loop__num mono">02</span><h4>Decide</h4><p>Observations are measured against what should be true.</p></div>
-            <div class="loop__arrow" aria-hidden="true">→</div>
-            <div class="loop__step"><span class="loop__num mono">03</span><h4>Authorize</h4><p>Anything consequential checks for permission first.</p></div>
-            <div class="loop__arrow" aria-hidden="true">→</div>
-            <div class="loop__step"><span class="loop__num mono">04</span><h4>Preview</h4><p>Before acting, CanyoOS shows exactly what the change will do.</p></div>
-            <div class="loop__arrow" aria-hidden="true">→</div>
-            <div class="loop__step"><span class="loop__num mono">05</span><h4>Execute</h4><p>The approved action runs.</p></div>
-            <div class="loop__arrow" aria-hidden="true">→</div>
-            <div class="loop__step"><span class="loop__num mono">06</span><h4>Verify</h4><p>CanyoOS confirms the fix actually held.</p></div>
-            <div class="loop__arrow" aria-hidden="true">→</div>
-            <div class="loop__step"><span class="loop__num mono">07</span><h4>Record</h4><p>What happened is permanently logged — not assumed.</p></div>
-            <div class="loop__arrow" aria-hidden="true">→</div>
-            <div class="loop__step"><span class="loop__num mono">08</span><h4>Escalate</h4><p>When something is ambiguous, a human is brought in.</p></div>
+    <!-- ============ CANYOOS HIGHLIGHT ============ -->
+    <section class="section section--alt osx" id="canyoos">
+      <div class="container">
+        <div class="osx__card reveal">
+          <div class="osx__copy">
+            <p class="kicker mono">// POWERED BY CANYOOS <span class="card__tag mono osx__soon">COMING SOON</span></p>
+            <h2 class="section__title">CanyoOS.<br><span class="accent">Watch. Fix. Check. Repeat.</span></h2>
+            <p class="osx__lead">CanyoOS is the IT management system we're building in-house at CANYO. It's being designed to continuously watch each device, detect when something is off, and fix safe problems automatically — while escalating anything important to a real technician. Every action is recorded, so nothing happens without accountability.</p>
+            <p class="osx__note">Automation handles repetition. Humans handle judgment.</p>
+            <div class="osx__actions">
+              <a href="canyo-os/" class="btn btn--primary">See How CanyoOS Works</a>
+              <a href="inside-canyo/" class="btn btn--ghost">How CANYO Operates</a>
+            </div>
           </div>
+          <ol class="osx__flow" aria-label="How CanyoOS works, in four plain-English steps">
+            <li><span class="osx__num mono">01</span><div><h3>Watch</h3><p>Every device is checked continuously, all day, every day.</p></div></li>
+            <li><span class="osx__num mono">02</span><div><h3>Fix</h3><p>Safe, approved problems are fixed automatically.</p></div></li>
+            <li><span class="osx__num mono">03</span><div><h3>Check</h3><p>The result is verified — never assumed.</p></div></li>
+            <li><span class="osx__num mono">04</span><div><h3>Repeat</h3><p>Anything unclear or important goes to a real technician.</p></div></li>
+          </ol>
         </div>
-        <p class="reveal" style="text-align: center; margin-top: 30px; font-weight: 600;">Automation handles repetition. Humans handle judgment.</p>
-        <p class="reveal" style="text-align: center; margin-top: 8px; color: var(--text-dim);">Repeat continuously.</p>
       </div>
     </section>
 
@@ -898,7 +935,7 @@
             <div class="report__metric"><span class="report__value mono">0</span><span class="report__label">Critical incidents</span></div>
             <div class="report__metric"><span class="report__value mono">2</span><span class="report__label">Open tickets</span></div>
             <div class="report__metric"><span class="report__value mono">3</span><span class="report__label">Devices needing attention</span></div>
-            <div class="report__metric"><span class="report__value mono">1</span><span class="report__label">EOL devices</span></div>
+            <div class="report__metric"><span class="report__value mono">1</span><span class="report__label">Outdated devices</span></div>
             <div class="report__metric"><span class="report__value mono">0</span><span class="report__label">Security incidents</span></div>
           </div>
           <div class="report__changes">
@@ -992,12 +1029,12 @@
             <p class="kicker mono">// SECURE REMOTE ACCESS</p>
             <h2 class="compliance__title">Your Office, From Anywhere.<br>No Exposed VPN Ports.</h2>
             <p>Whether your team is at home, on the road, or on a job site, they open their laptop and they're in — files, applications, and internal systems, exactly as if they were sitting at their desks.</p>
-            <p>Traditional remote access hangs a door on the public internet and hopes nobody knocks. Ours is built differently: management connections run through Tailscale — a SOC 2 Type II–certified platform using WireGuard-based encryption — rather than exposing traditional remote-access ports to the public internet. Every connection is encrypted end to end, and it's included in every plan.</p>
+            <p>Traditional remote access hangs a door on the public internet and hopes nobody knocks. Ours is built differently: your team's connections run through a private, encrypted network (Tailscale) instead of leaving a remote-access door open to the public internet. Every connection is encrypted end to end, and it's included in every plan.</p>
             <div class="compliance__chips">
-              <span class="chip mono">WIREGUARD-BASED</span>
-              <span class="chip mono">SOC 2 TYPE II PLATFORM</span>
+              <span class="chip mono">ENCRYPTED END TO END</span>
+              <span class="chip mono">PRIVATE SECURE NETWORK</span>
               <span class="chip mono">NO EXPOSED VPN PORTS</span>
-              <span class="chip mono">REDUCED ATTACK SURFACE</span>
+              <span class="chip mono">FEWER WAYS IN FOR ATTACKERS</span>
             </div>
           </div>
         </div>
@@ -1021,7 +1058,7 @@
           <div class="vs__row"><span>Fix the symptom</span><span>Identify the cause</span></div>
           <div class="vs__row"><span>"Backup succeeded"</span><span>Verify recovery</span></div>
           <div class="vs__row"><span>Trust the configuration</span><span>Test the behavior</span></div>
-          <div class="vs__row"><span>Shared admin credentials</span><span>Least-privilege access</span></div>
+          <div class="vs__row"><span>Shared admin passwords</span><span>Each person gets only the access they need</span></div>
           <div class="vs__row"><span>Knowledge in someone's head</span><span>Documented environment</span></div>
           <div class="vs__row"><span>Ticket closed when fix is applied</span><span>Ticket closed when outcome is verified</span></div>
           <div class="vs__row"><span>Projects create revenue</span><span>Fewer problems is success</span></div>
@@ -1050,7 +1087,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>What is CanyoOS?<span class="faq__chev"></span></summary>
-            CanyoOS is the operating layer behind how we run your IT. Instead of reacting to problems, it continuously maintains a known-good state on every machine — applying your policies, verifying each change, and proving the result with a documented receipt. <a href="canyo-os/">See how CanyoOS works →</a>
+            CanyoOS is the IT management system we're building in-house to look after your computers. Instead of reacting to problems, it's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. <a href="canyo-os/">See how CanyoOS works →</a>
           </details>
           <details class="faq__item reveal">
             <summary>Will automation make changes to my systems without asking?<span class="faq__chev"></span></summary>
@@ -1062,12 +1099,12 @@
             Response time depends on severity. <strong>Response</strong> means a technician is actively working your issue — not an automated acknowledgment.
             <div class="faq__sev">
               <div class="faq__sev-row">
-                <span class="faq__sev-badge mono">SEV 1 — CRITICAL</span>
+                <span class="faq__sev-badge mono">CRITICAL</span>
                 <span class="faq__sev-time">15–30 min</span>
                 <span class="faq__sev-desc">Server down, security incident, network outage — anything stopping your team from working</span>
               </div>
               <div class="faq__sev-row">
-                <span class="faq__sev-badge mono">SEV 2 — STANDARD</span>
+                <span class="faq__sev-badge mono">STANDARD</span>
                 <span class="faq__sev-time">Within 3 hrs</span>
                 <span class="faq__sev-desc">Software issues, account problems, non-urgent hardware, general support requests</span>
               </div>
@@ -1076,15 +1113,15 @@
           </details>
           <details class="faq__item reveal">
             <summary>What happens if CANYO detects a problem before I do?<span class="faq__chev"></span></summary>
-            Remediation may begin automatically for known, low-risk issues. We investigate, document the result, and contact you before making any change that requires your approval.
+            We may start fixing known, low-risk issues automatically. We investigate, document the result, and contact you before making any change that requires your approval.
           </details>
           <details class="faq__item reveal">
-            <summary>What happens if an automated remediation fails?<span class="faq__chev"></span></summary>
+            <summary>What happens if an automatic fix doesn't work?<span class="faq__chev"></span></summary>
             If CanyoOS can't verify a fix, it stops and escalates to a human technician — never guessing or retrying blindly. You get a clear record of what was attempted and what comes next.
           </details>
           <details class="faq__item reveal">
             <summary>What if CANYO misses a response-time commitment?<span class="faq__chev"></span></summary>
-            If we miss a published SLA, we document what happened and apply a service credit or other agreed remedy. Specific terms are written into your service agreement, not hidden.
+            If we miss a promised response time, we document what happened and apply a service credit or other agreed remedy. Specific terms are written into your service agreement, not hidden.
           </details>
           <h3 class="faq__group reveal">Security &amp; Backups</h3>
           <details class="faq__item reveal">
@@ -1101,7 +1138,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>Does CANYO manage our passwords?<span class="faq__chev"></span></summary>
-            CANYO securely manages the credentials required to administer your environment. Access is protected through layered authentication, restricted connectivity, and least-privilege permissions. We do not provide personal or corporate password management tools.
+            CANYO securely manages the credentials required to administer your environment. Access is protected with multiple sign-in checks, restricted connections, and by giving each account only the access it needs. We do not provide personal or corporate password management tools.
           </details>
           <h3 class="faq__group reveal">Billing &amp; Contracts</h3>
           <details class="faq__item reveal">
@@ -1179,6 +1216,7 @@
             <label for="message">What does your IT look like today?</label>
             <textarea id="message" name="message" rows="5" placeholder="Team size, current setup, biggest pain point…" required></textarea>
           </div>
+          <button type="submit" class="btn btn--primary btn--block">Request Free Assessment</button>
           <input type="hidden" name="_subject" value="New CANYO Assessment Request — {{name}}">
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           <p class="form-note mono" style="margin-bottom:4px">ALL FIELDS REQUIRED</p>
@@ -1195,7 +1233,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="#top" class="brand">
+        <a href="#main" class="brand">
           <img class="brand__logo brand__logo--mark logo-dark" src="assets/canyo-logo-white.png" alt="CANYO">
           <img class="brand__logo brand__logo--mark logo-light" src="assets/canyo-logo-black.png" alt="CANYO">
           <img class="brand__logo brand__logo--word logo-dark" src="assets/canyo-wordmark-white.png" alt="CANYO">
@@ -1229,7 +1267,7 @@
         <span class="footer__loc">Tucson, Arizona</span>
         <a href="#contact">Free Assessment</a>
         <a href="https://g.page/r/CX-KTqEh6_EYEBM/review" target="_blank" rel="noopener" class="footer__review">★ Leave a Google review</a>
-        <a href="https://github.com/CANYO-IT/canyo.net" target="_blank" rel="noopener" class="footer__github"><strong>This website is open source ↗</strong></a>
+        <a href="https://github.com/CANYO-IT/canyo.net" target="_blank" rel="me noopener noreferrer" class="footer__github"><strong>This website is open source ↗</strong></a>
       </div>
     </div>
     <div class="container footer__bar">
@@ -1238,6 +1276,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

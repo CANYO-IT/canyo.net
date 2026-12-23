@@ -41,42 +41,31 @@
   <meta name="twitter:image" content="https://canyo.net/assets/og-image.png">
 
   <!-- Fonts + styles -->
+  <!-- Set theme before first paint to avoid flash -->
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('canyo-theme'); } catch (e) {}
+      var theme = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=34">
-  <!-- Favicons. Default (no media query) is the white mark on a dark panel, which is what
-       Google's favicon crawler reads for search results. Light mode swaps to the black mark. -->
-  <link rel="icon" type="image/png" href="../assets/favicon-dark.png" sizes="512x512">
-  <link rel="icon" type="image/png" href="../assets/favicon-dark-32.png" sizes="32x32">
-  <link rel="icon" type="image/png" href="../assets/favicon-dark-16.png" sizes="16x16">
-  <link rel="icon" type="image/png" href="../assets/favicon-light.png" sizes="512x512" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="../assets/favicon-light-32.png" sizes="32x32" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="../assets/favicon-light-16.png" sizes="16x16" media="(prefers-color-scheme: light)">
-  <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 24x24 32x32 48x48">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <style>
-    .wt-box{background:var(--bg-2,#101014);border:1px solid var(--line,rgba(128,128,128,.18));border-radius:8px;overflow:hidden;margin-top:40px;max-width:760px}
-    .wt-head{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line,rgba(128,128,128,.18))}
-    .wt-dot{width:10px;height:10px;border-radius:50%;background:var(--line,rgba(128,128,128,.3))}
-    .wt-title{margin-left:auto;font-size:10px;letter-spacing:.2em;color:var(--muted,#9a9aa4)}
-    .wt-screen{padding:20px 20px 12px;min-height:250px;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:12.5px;line-height:1.8}
-    .wt-line{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:pre-wrap}
-    .wt-line.show{opacity:1;transform:none}
-    .wt-line .st{color:var(--muted,#9a9aa4)}
-    .wt-line.ok{color:var(--ok,#2ecb71)}
-    .wt-line.warn{color:#e0a05a}
-    .wt-idle{color:var(--muted,#9a9aa4);text-align:center;padding-top:100px;letter-spacing:.14em;font-size:11px}
-    .wt-stages{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid var(--line,rgba(128,128,128,.18))}
-    .wt-stage{font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.14em;color:var(--muted,#9a9aa4);padding:4px 8px;border:1px solid transparent;border-radius:4px;transition:all .3s}
-    .wt-stage.active{color:var(--ink,#e8e8ec);border-color:var(--ok,#2ecb71);background:rgba(46,203,113,.07)}
-    .wt-stage.done{color:var(--ok,#2ecb71)}
-    .wt-controls{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line,rgba(128,128,128,.18))}
-    .wt-btn{background:var(--ink,#e8e8ec);color:var(--bg,#0a0a0c);border:none;font-size:10px;letter-spacing:.18em;padding:10px 18px;border-radius:4px;cursor:pointer;font-weight:700}
-    .wt-btn.ghost{background:none;border:1px solid var(--line,rgba(128,128,128,.3));color:var(--muted,#9a9aa4)}
-    .wt-btn:hover{opacity:.85}
-    @media(max-width:560px){.wt-screen{font-size:11px;min-height:230px}}
-  </style>
+  <link rel="stylesheet" href="../styles.css?v=42">
+  <!-- Favicons. CANYO badge: solid black circle with the silver faceted C, transparent outside the circle.
+       Square multiples of 48px (48/96/192) plus /favicon.ico for Google Search. -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=6">
+  <link rel="icon" href="../favicon.ico?v=6" sizes="16x16 24x24 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" href="../assets/favicon-48.png?v=6" sizes="48x48">
+  <link rel="icon" type="image/png" href="../assets/favicon-96.png?v=6" sizes="96x96">
+  <link rel="icon" type="image/png" href="../assets/favicon-192.png?v=6" sizes="192x192">
+  <link rel="icon" type="image/png" href="../assets/favicon-512.png?v=6" sizes="512x512">
+  <link rel="icon" type="image/png" href="../assets/favicon-dark.png?v=6" sizes="512x512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../assets/favicon-dark-32.png?v=6" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=6" sizes="180x180">
 
 <!-- Structured data -->
   <script type="application/ld+json">
@@ -104,7 +93,7 @@
       "url": "https://canyo.net",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://canyo.net/assets/canyo-logo-white.png"
+        "url": "https://canyo.net/assets/canyo-logo-square.png"
       }
     },
     "about": [
@@ -152,7 +141,7 @@
   }
   </script>
 </head>
-<body>
+<body class="page-inside">
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -190,7 +179,7 @@
           <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -284,7 +273,7 @@
               <p class="bts-layer__q">Is this device authorized to participate in our private network?</p>
             </div>
           </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
+          <div class="bts-layer__arrow" aria-hidden="true">→</div>
           <div class="bts-layer">
             <span class="bts-layer__num">02</span>
             <div class="bts-layer__body">
@@ -293,7 +282,7 @@
               <p class="bts-layer__q">Does the user have the correct username and password?</p>
             </div>
           </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
+          <div class="bts-layer__arrow" aria-hidden="true">→</div>
           <div class="bts-layer">
             <span class="bts-layer__num">03</span>
             <div class="bts-layer__body">
@@ -302,7 +291,7 @@
               <p class="bts-layer__q">Can the user satisfy the second authentication factor?</p>
             </div>
           </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
+          <div class="bts-layer__arrow" aria-hidden="true">→</div>
           <div class="bts-layer">
             <span class="bts-layer__num">04</span>
             <div class="bts-layer__body">
@@ -318,25 +307,25 @@
           <article class="card reveal">
             <span class="card__tag mono" style="margin-bottom: 12px;">LAYER 1 — PRIVATE NETWORK ACCESS</span>
             <h3>Tailscale</h3>
-            <p>The first boundary is the network itself. We use Tailscale to create a private, encrypted mesh network between authorized devices and internal resources. Our internal management tools are not sitting on the public internet waiting for someone to find a login page. A device must first be authorized to participate in our Tailscale network before it can even attempt to reach those services. An unauthorized party would first have to somehow gain access to an authorized device or otherwise satisfy the controls governing our private network — otherwise, the internal application simply isn't reachable.</p>
+            <p>The first boundary is the network itself. We use Tailscale to create a private, encrypted network between authorized devices and internal resources. Our internal management tools are not sitting on the public internet waiting for someone to find a login page. A device must first be authorized to participate in our Tailscale network before it can even attempt to reach those services. An unauthorized party would first have to somehow gain access to an authorized device or otherwise satisfy the controls governing our private network — otherwise, the internal application simply isn't reachable.</p>
           </article>
 
           <article class="card reveal">
             <span class="card__tag mono" style="margin-bottom: 12px;">LAYER 2 — USERNAME + PASSWORD</span>
             <h3>Authentication Gateway</h3>
-            <p>Assume, purely for the sake of explaining the architecture, that someone somehow makes it through the private network layer. They still haven't reached the application. The next boundary is a dedicated authentication gateway requiring a separate username and password. These credentials are not the same credentials used by the underlying application. Getting through the private network therefore does not automatically make someone an authenticated user.</p>
+            <p>Suppose, for the sake of explanation, that someone made it through the private network layer. They still haven't reached the application. The next boundary is a dedicated authentication gateway requiring a separate username and password. These credentials are not the same credentials used by the underlying application. Getting through the private network therefore does not automatically make someone an authenticated user.</p>
           </article>
 
           <article class="card reveal">
             <span class="card__tag mono" style="margin-bottom: 12px;">LAYER 3 — SECOND FACTOR</span>
             <h3>Second-Factor Verification</h3>
-            <p>Take the hypothetical one step further: suppose someone somehow obtains the correct gateway username and password. They're still not through. The next step requires an independent second factor of authentication. This creates another separate requirement before the protected application can be accessed — a compromised password alone is not intended to be sufficient.</p>
+            <p>Now suppose someone also obtained the correct gateway username and password. They're still not through. The next step requires an independent second factor of authentication. This creates another separate requirement before the protected application can be accessed — a compromised password alone is not intended to be sufficient.</p>
           </article>
 
           <article class="card reveal">
             <span class="card__tag mono" style="margin-bottom: 12px;">LAYER 4 — SEPARATE CREDENTIALS</span>
             <h3>Application Authentication</h3>
-            <p>Now suppose someone somehow makes it through every previous layer. They finally reach the actual internal application — and they're still not automatically logged in. The individual application maintains its own separate authentication, with credentials distinct from those used by the gateway. We deliberately don't identify which internal applications we run: the architecture is what matters, and publishing a target list would only hand out enumeration information.</p>
+            <p>Finally, suppose someone made it through every previous layer. They finally reach the actual internal application — and they're still not automatically logged in. The individual application maintains its own separate authentication, with credentials distinct from those used by the gateway. We deliberately don't identify which internal applications we run: the architecture is what matters, and publishing a list of targets would only make an attacker's job easier.</p>
           </article>
         </div>
 
@@ -360,12 +349,12 @@
       <div class="container">
         <p class="kicker mono reveal">// THE TOOLS</p>
         <h2 class="section__title reveal">The Technologies Behind CANYO</h2>
-        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">Our <a href="../#stack">stack</a> explains what we use. Here's why each piece exists in this architecture.</p>
+        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">Our <a href="../stack/">technology stack</a> lists every tool we run. Here's why each security boundary exists in this architecture.</p>
 
-        <div class="cards grid-3">
+        <div class="cards grid-4">
           <article class="card reveal">
             <h3>Tailscale</h3>
-            <p>The private mesh network connecting authorized devices to internal resources. Its role: keep internal services off the public internet and restrict network access to authorized devices.</p>
+            <p>The private network connecting authorized devices to internal resources. Its role: keep internal services off the public internet and restrict network access to authorized devices.</p>
             <span class="card__tag mono">NETWORK BOUNDARY</span>
           </article>
           <article class="card reveal">
@@ -379,7 +368,7 @@
             <span class="card__tag mono">APPLICATION BOUNDARY</span>
           </article>
           <article class="card reveal">
-            <h3>POLARIS</h3>
+            <h3>AI Monitoring Assistant</h3>
             <p>Our internal AI agent handles first-pass triage and continuous monitoring, surfacing patterns and low-risk conditions to our technicians. It doesn't replace human judgment — it gives our team the earliest possible signal so they can make the decision that matters.</p>
             <span class="card__tag mono">TRIAGE + MONITORING</span>
           </article>
@@ -387,51 +376,7 @@
 
         <p class="reveal" style="text-align: center; margin-top: 34px; font-weight: 600; max-width: 720px; margin-inline: auto;">The products themselves aren't the security strategy. The architecture is. Together, they create multiple independent controls between an unauthorized party and the tools we use to operate CANYO.</p>
 
-        <p class="reveal" style="text-align: center; margin-top: 40px; margin-bottom: 22px; font-weight: 600;">Each tool has a specific job. More importantly, the tools are designed to work together.</p>
-
-        <div class="bts-layers reveal">
-          <a href="../canyo-os/" class="bts-layer" style="text-decoration:none;color:inherit;">
-            <span class="bts-layer__num">OS</span>
-            <div class="bts-layer__body">
-              <h3>CanyoOS <span class="card__tag mono" style="margin-left:8px;vertical-align:middle;">COMING SOON</span></h3>
-              <p>CANYO's own vertically integrated RMM, custom-built in-house to unify management, visibility, security, and automation across every endpoint.</p>
-            </div>
-          </a>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">GZ</span>
-            <div class="bts-layer__body">
-              <h3>Guardz / SentinelOne</h3>
-              <p>Threat detection</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">TS</span>
-            <div class="bts-layer__body">
-              <h3>Tailscale</h3>
-              <p>Network control / containment</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">RS</span>
-            <div class="bts-layer__body">
-              <h3>Restic + Backblaze B2</h3>
-              <p>Recovery</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">CA</span>
-            <div class="bts-layer__body">
-              <h3>CISO Assistant</h3>
-              <p>Governance / evidence</p>
-            </div>
-          </div>
-        </div>
-
-        <p class="reveal" style="text-align: center; margin-top: 30px;"><a href="../#stack" class="card__link mono">SEE WHAT CANYO USES →</a></p>
+        <p class="reveal" style="text-align: center; margin-top: 26px;"><a href="../stack/" class="card__link mono">EXPLORE THE FULL TECHNOLOGY STACK →</a></p>
       </div>
     </section>
 
@@ -465,8 +410,8 @@
         <p class="kicker mono reveal">// HUMAN ACCOUNTABILITY</p>
         <h2 class="section__title reveal">Some Things Should Still Require a Human</h2>
         <p class="reveal" style="color: var(--text-dim); margin-bottom: 18px;">Automation is powerful. But automation shouldn't mean that every sensitive operation becomes possible without deliberate human involvement.</p>
-        <p class="reveal" style="color: var(--text-dim); margin-bottom: 18px;">The provisioning of new infrastructure that touches our most sensitive master credential remains a deliberate human step. It isn't something we allow an unattended process to perform automatically — a real person has to trigger it intentionally when it's needed.</p>
-        <p class="reveal" style="font-weight: 600;">We deliberately accept that small amount of friction, because the alternative is allowing one more highly privileged operation to happen without human intent.</p>
+        <p class="reveal" style="color: var(--text-dim); margin-bottom: 18px;">Setting up new systems that involve our most sensitive master key remains a deliberate step done by a person. It isn't something we allow an unattended process to perform automatically — a real person has to trigger it intentionally when it's needed.</p>
+        <p class="reveal" style="font-weight: 600;">We deliberately accept that small amount of friction, because the alternative is allowing one more highly sensitive action to happen without a person choosing it.</p>
 
         <p class="kicker mono reveal" style="margin-top: 44px;">// WHERE THE LINE IS</p>
         <h3 class="reveal" style="font-size: 1.4rem; margin-bottom: 18px;">What Automation Is Allowed to Do</h3>
@@ -514,125 +459,26 @@
         <p class="reveal" style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 8px;">A configuration isn't proof. A policy isn't proof. A checkbox isn't proof.</p>
         <p class="bts-statement reveal" style="margin-bottom: 34px;">Behavior is <span class="accent">proof.</span></p>
         <p class="reveal" style="color: var(--text-dim); margin-bottom: 18px; text-align: left;">When we introduce security-relevant infrastructure or configurations, we test the isolation and behavior against controlled, disposable systems before trusting those configurations with real client data. The goal is to discover mistakes while they're cheap and harmless to fix. We would much rather discover that an isolation boundary doesn't behave as expected in a throwaway environment than discover the same thing after a real client system is involved.</p>
-        <p class="reveal" style="font-weight: 600; text-align: left;">This is the same philosophy we apply throughout CANYO: <a href="../#about">Verification Over Assumption</a>.</p>
+        <p class="reveal" style="font-weight: 600; text-align: left;">This is the same philosophy we apply throughout CANYO: <a href="../#about">Verification Over Trust</a>.</p>
       </div>
     </section>
 
-    <!-- ============ INCIDENT RESPONSE ============ -->
-    <section class="section">
+    <!-- ============ INCIDENT COMMUNICATION ============ -->
+    <section class="section section--alt">
       <div class="container">
         <p class="kicker mono reveal">// WHEN SOMETHING GOES WRONG</p>
-        <h2 class="section__title reveal">How CANYO Responds to an Incident</h2>
-        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">Every incident follows the same disciplined sequence — no improvisation, no skipped steps. We apply the CANYO Operating Loop to incident response: it's the same eight-stage loop used everywhere else, just framed around what happens when something goes wrong.</p>
+        <h2 class="section__title reveal">What You're Told</h2>
 
-        <div class="bts-layers reveal">
-          <div class="bts-layer">
-            <span class="bts-layer__num">01</span>
-            <div class="bts-layer__body">
-              <h3>Observe</h3>
-              <p>Continuous monitoring reports what's actually happening — a stopped service, a failed backup, an unexpected change, or malware detected by endpoint protection.</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">02</span>
-            <div class="bts-layer__body">
-              <h3>Decide</h3>
-              <p>The condition is measured against policy. Is this normal? Is it risky? Does it need action now or later?</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">03</span>
-            <div class="bts-layer__body">
-              <h3>Authorize</h3>
-              <p>Anything consequential — isolation, data changes, policy changes — is gated by permission. Containment of malware is pre-authorized because waiting isn't safe; everything else waits for a human.</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">04</span>
-            <div class="bts-layer__body">
-              <h3>Preview</h3>
-              <p>Before acting, we look at what the response will do: what systems it touches, what access it changes, what could go wrong.</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">05</span>
-            <div class="bts-layer__body">
-              <h3>Execute</h3>
-              <p>The approved action runs — whether that's isolating an endpoint, restarting a service, or applying a reversible fix.</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">06</span>
-            <div class="bts-layer__body">
-              <h3>Verify</h3>
-              <p>The fix is confirmed against the expected outcome — not assumed to have worked.</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">07</span>
-            <div class="bts-layer__body">
-              <h3>Record</h3>
-              <p>What happened, what was done, and what the result was — logged permanently for the client and for CANYO's records.</p>
-            </div>
-          </div>
-          <div class="bts-layer__arrow" aria-hidden="true">↓</div>
-          <div class="bts-layer">
-            <span class="bts-layer__num">08</span>
-            <div class="bts-layer__body">
-              <h3>Escalate</h3>
-              <p>When something is ambiguous, unusual, or high-stakes, a human is brought in — sometimes before any action is taken.</p>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="reveal" style="font-size: 1.4rem; margin-top: 48px; margin-bottom: 16px;">What You're Told</h3>
-        <p class="reveal" style="color: var(--text-dim); margin-bottom: 18px;">You don't sit and wait for a status update. As soon as we have a real answer — not a guess, not a placeholder — we communicate it. For active incidents, that means an initial acknowledgment quickly, followed by a clear update once we've observed, decided, and verified what's actually going on. You get the facts we have, the action we're taking, and what we still need from you. No theater, no vague "we're looking into it" without a timeline.</p>
+        <p class="reveal" style="color: var(--text-dim); margin-bottom: 18px; max-width: 720px;">You don't sit and wait for a status update. As soon as we have a real answer — not a guess, not a placeholder — we communicate it. For active incidents, that means an initial acknowledgment quickly, followed by a clear update once we've observed, decided, and verified what's actually going on. You get the facts we have, the action we're taking, and what we still need from you. No theater, no vague "we're looking into it" without a timeline.</p>
       </div>
     </section>
-
-    <!-- ============ LIVE OPERATIONS WALKTHROUGH ============ -->
-    <section class="section section--alt" id="walkthrough">
-      <div class="container">
-        <p class="kicker mono reveal">// WATCH IT HAPPEN</p>
-        <h2 class="section__title reveal">A Generic Incident, Start to Finish</h2>
-        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">This is a simulated walkthrough of how CANYO handles a real event — no client data, just the process. Press play.</p>
-
-        <div class="wt-box reveal" id="wtBox">
-          <div class="wt-head">
-            <span class="wt-dot"></span><span class="wt-dot"></span><span class="wt-dot"></span>
-            <span class="wt-title mono">canyo / operations</span>
-          </div>
-          <div class="wt-screen" id="wtScreen"><div class="wt-idle mono">PRESS PLAY TO WATCH AN INCIDENT RESOLVE ITSELF.</div></div>
-          <div class="wt-stages" id="wtStages">
-          <span class="wt-stage" data-s="0">01 OBSERVE</span>
-          <span class="wt-stage" data-s="1">02 DECIDE</span>
-          <span class="wt-stage" data-s="2">03 AUTHORIZE</span>
-          <span class="wt-stage" data-s="3">04 PREVIEW</span>
-          <span class="wt-stage" data-s="4">05 EXECUTE</span>
-          <span class="wt-stage" data-s="5">06 VERIFY</span>
-          <span class="wt-stage" data-s="6">07 RECORD</span>
-          <span class="wt-stage" data-s="7">08 ESCALATE</span>
-          </div>
-          <div class="wt-controls">
-            <a class="wt-btn mono" href="../machine/" style="text-decoration:none;display:inline-flex;align-items:center">OPEN THE LIVE MACHINE →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
 
     <!-- ============ RANSOMWARE SCENARIO ============ -->
     <section class="section section--alt">
       <div class="container">
         <p class="kicker mono reveal">// AN ILLUSTRATIVE SCENARIO</p>
         <h2 class="section__title reveal">What Happens When<br><span class="accent">Ransomware Hits</span></h2>
-        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">The sequence above describes the discipline. This is what it looks like against the clock. <strong>This is an illustrative scenario, not a promised timeline</strong> — real incidents vary. What doesn't vary is the order of operations.</p>
+        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">Here is what a disciplined response looks like against the clock. <strong>This is an illustrative scenario, not a promised timeline</strong> — real incidents vary. What doesn't vary is the order of operations.</p>
 
         <div class="scenario reveal">
           <div class="scenario__step">
@@ -641,15 +487,15 @@
           </div>
           <div class="scenario__step">
             <span class="scenario__time mono">10:02 AM</span>
-            <div class="scenario__body"><h4>Endpoint isolated</h4><p>The device's network access is automatically restricted through Tailscale — lateral movement is cut off before a human even opens the alert.</p></div>
+            <div class="scenario__body"><h4>Endpoint isolated</h4><p>The device's network access is automatically restricted through Tailscale — the threat is stopped from spreading to other computers before a person even opens the alert.</p></div>
           </div>
           <div class="scenario__step">
             <span class="scenario__time mono">10:04 AM</span>
-            <div class="scenario__body"><h4>Incident investigated</h4><p>A technician confirms the detection, scopes the blast radius, and checks whether any other system was touched.</p></div>
+            <div class="scenario__body"><h4>Incident investigated</h4><p>A technician confirms the detection, works out how far it spread, and checks whether any other system was touched.</p></div>
           </div>
           <div class="scenario__step">
             <span class="scenario__time mono">10:17 AM</span>
-            <div class="scenario__body"><h4>Threat removed</h4><p>The malicious process and its persistence mechanisms are remediated using controlled procedures.</p></div>
+            <div class="scenario__body"><h4>Threat removed</h4><p>The malicious software and anything it left behind to restart itself are removed using carefully controlled steps.</p></div>
           </div>
           <div class="scenario__step">
             <span class="scenario__time mono">10:25 AM</span>
@@ -744,7 +590,7 @@
       <div class="container">
         <p class="kicker mono reveal">// TRANSPARENCY WITHOUT EXPOSURE</p>
         <h2 class="section__title reveal">What We Keep Private</h2>
-        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">Transparency doesn't mean publishing an attack map. There is a meaningful difference between explaining architecture and exposing secrets.</p>
+        <p class="section__sub reveal" style="margin-top: 0; max-width: 720px;">Being transparent doesn't mean publishing a map of how to attack us. There is a meaningful difference between explaining architecture and exposing secrets.</p>
 
         <div class="bts-compare reveal">
           <div class="bts-compare__col bts-compare__col--yes">
@@ -790,7 +636,7 @@
         <p class="kicker mono reveal">// THE SHORT VERSION</p>
         <h2 class="section__title reveal">If You Remember Nothing Else</h2>
 
-        <div class="pillar__grid">
+        <div class="pillar__grid pillar__grid--four">
           <div class="pillar-card reveal">
             <span class="pillar-card__num mono">01</span>
             <h4>Least Privilege</h4>
@@ -806,7 +652,7 @@
             <h4>Verification Over Trust</h4>
             <p>Don't assume a security boundary works. Test it.</p>
           </div>
-          <div class="pillar-card reveal" style="grid-column: 1 / -1;">
+          <div class="pillar-card reveal">
             <span class="pillar-card__num mono">04</span>
             <h4>Isolation by Default</h4>
             <p>Don't rely on people to respect boundaries that technology can enforce.</p>
@@ -872,7 +718,7 @@
         <span class="footer__loc">Tucson, Arizona</span>
         <a href="../#contact">Free Assessment</a>
         <a href="https://g.page/r/CX-KTqEh6_EYEBM/review" target="_blank" rel="noopener" class="footer__review">★ Leave a Google review</a>
-        <a href="https://github.com/CANYO-IT/canyo.net" target="_blank" rel="noopener" class="footer__github"><strong>This website is open source ↗</strong></a>
+        <a href="https://github.com/CANYO-IT/canyo.net" target="_blank" rel="me noopener noreferrer" class="footer__github"><strong>This website is open source ↗</strong></a>
       </div>
     </div>
     <div class="container footer__bar">
@@ -881,51 +727,6 @@
     </div>
   </footer>
 
-  <script src="../app.js?v=8"></script>
-  <script>
-  (function(){
-    var screen=document.getElementById('wtScreen'),stages=[].slice.call(document.querySelectorAll('.wt-stage'));
-    var playBtn=document.getElementById('wtPlay'),replayBtn=document.getElementById('wtReplay');
-    if(!screen)return;
-    var SEQ=[
-      {s:0,t:'09:14:02',cls:'',txt:'[OBSERVE] AI monitoring flagged an unknown device on the client network.'},
-      {s:0,t:'09:14:02',cls:'st',txt:'          Source: endpoint protection · confidence high'},
-      {s:1,t:'09:14:03',cls:'',txt:'[DECIDE]  Unknown device = unregistered guest. Risk: low but not allowed.'},
-      {s:1,t:'09:14:03',cls:'st',txt:'          Policy says quarantine until verified.'},
-      {s:2,t:'09:14:04',cls:'',txt:'[AUTHORIZE] Containment is pre-approved. Auto-isolate enabled.'},
-      {s:2,t:'09:14:04',cls:'st',txt:'          No human required for quarantine-only action.'},
-      {s:3,t:'09:14:05',cls:'',txt:'[PREVIEW] Device moved to quarantined guest zone.'},
-      {s:3,t:'09:14:05',cls:'st',txt:'          It can reach the internet, but not your files or servers.'},
-      {s:4,t:'09:14:06',cls:'',txt:'[EXECUTE] Applied the standard policy: registered the device,'},
-      {s:4,t:'',cls:'',txt:'            gave it approved access, revoked the quarantine.'},
-      {s:5,t:'09:14:09',cls:'',txt:'[VERIFY]  Confirmed the device can reach what it needs — and nothing else.'},
-      {s:5,t:'09:14:09',cls:'ok',txt:'          ✓ Access correct · ✓ Network segmented · ✓ No exposure'},
-      {s:6,t:'09:14:10',cls:'',txt:'[RECORD]  Logged the event, the decision, and the outcome to the client record.'},
-      {s:6,t:'09:14:10',cls:'st',txt:'          Permanent record. Not a summary written later.'},
-      {s:7,t:'09:14:11',cls:'',txt:'[ESCALATE] No escalation needed — outcome was clear.'},
-      {s:7,t:'09:14:11',cls:'ok',txt:'[DONE]    9 seconds. No downtime. No one had to think about it.'}
-    ];
-    var timers=[];
-    function clearAll(){timers.forEach(clearTimeout);timers=[];}
-    function run(){
-      clearAll();
-      screen.innerHTML='';stages.forEach(function(x){x.classList.remove('active','done');});
-      var delay=400;
-      SEQ.forEach(function(line,idx){
-        timers.push(setTimeout(function(){
-          stages.forEach(function(x,i){x.classList.toggle('active',i===line.s);if(i<line.s)x.classList.add('done');});
-          var d=document.createElement('div');d.className='wt-line '+line.cls;
-          d.innerHTML='<span class="st">'+line.t+'</span>  '+line.txt;
-          screen.appendChild(d);
-          requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('show');});});
-          if(idx===SEQ.length-1)stages.forEach(function(x){x.classList.remove('active');x.classList.add('done');});
-        },delay));
-        delay+= (line.cls==='st'?380:900);
-      });
-    }
-    playBtn.addEventListener('click',run);
-    replayBtn.addEventListener('click',run);
-  })();
-  </script>
+  <script src="../app.js?v=10"></script>
 </body>
 </html>
