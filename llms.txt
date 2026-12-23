@@ -25,10 +25,10 @@
 ## Free IT Assessment
 
 The free IT assessment has no cost and no obligation, and is useful even if a business never hires CANYO. Prospects walk away with:
-- A plain-English risk and security posture summary
-- A backup and recovery readiness check
-- Device, license, and network inventory findings
-- A prioritized 90-day action plan with clear cost clarity, including an exact monthly quote
+- A plain-English risk picture showing what's protected, exposed, and most important
+- A full IT inventory of devices, licenses, and network equipment flagging what's outdated or missing
+- A prioritized 90-day action plan with clear cost clarity
+- A personal walkthrough of the findings with Samuel within a few business days, including an exact monthly quote
 
 ## Response Times, 24/7 Monitoring, and Support
 
