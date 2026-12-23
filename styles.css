@@ -2597,3 +2597,41 @@ p, li, h1, h2, h3, h4 { overflow-wrap: break-word; }
   .card:hover, .pillar-card:hover, .stack-card:hover, .btn:active, .footer__col a:hover { transform: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Free Assessment deliverables (gifts, not a checklist) ---------- */
+.assessment__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  text-align: left;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+.assessment__gift {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.assessment__gift:hover {
+  border-color: var(--border-strong);
+}
+.assessment__gift h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.assessment__gift p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .assessment__grid {
+    grid-template-columns: 1fr;
+  }
+}

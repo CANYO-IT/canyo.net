@@ -250,7 +250,7 @@
       "name": "What does '24/7 monitoring' actually cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We watch your servers, workstations, network, and cloud for failures, performance issues, and security red flags — and we act before they become downtime. Routine problems are fixed automatically within approved boundaries; anything outside them goes straight to a human."
+        "text": "Two things, kept separate so you know what to expect. 24/7 monitoring: our agentic monitoring watches your servers, workstations, network, and cloud around the clock — nights, weekends, and holidays — for failures, performance issues, and security red flags. It detects problems, alerts on them, and runs automated first-line triage, fixing routine issues within approved boundaries. 24/7 support: when an issue needs a human engineer, it goes straight to Samuel — personally a phone call away, with no outsourced call center and no scripted Tier-1 runaround. Human response follows our published response times: critical issues within 15–30 minutes, standard requests within 3 hours."
       }
     },
     {
@@ -266,7 +266,7 @@
       "name": "How fast do you respond when something goes wrong?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We use a tiered response system based on how severely an issue impacts your business. \"Response\" means a technician is actively working your issue — not an automated acknowledgment."
+        "text": "Response time depends on severity, and we use the same two tiers everywhere. Critical issues (server down, security incident, network outage — anything stopping your team from working): within 15–30 minutes. Standard requests (software issues, account problems, non-urgent hardware, general support): within 3 hours. \"Response\" means a technician is actively working your issue — not an automated acknowledgment. Monitoring runs 24/7; these are the response commitments for when an engineer picks up your issue."
       }
     },
     {
@@ -282,7 +282,7 @@
       "name": "What is CanyoOS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CanyoOS is the IT management system we're building in-house to look after your computers. Instead of reacting to problems, it's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. <a href=\"canyo-os/\">See how CanyoOS works →</a>"
+        "text": "CanyoOS is CANYO's proprietary IT operations platform, currently in active development and being rolled out in stages. It's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. It is not what you're buying today: every CANYO client gets fully operational managed IT from day one — monitoring, patching, endpoint security, encrypted backups, Microsoft 365 administration, network management, and direct support from Samuel — and benefits from CanyoOS capabilities as each module is ready for production. <a href=\"canyo-os/\">See how CanyoOS works →</a>"
       }
     },
     {
@@ -298,7 +298,7 @@
       "name": "How are my backups handled — and how do I know they actually work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Backups run every hour, and we don't just confirm the job ran. We verify them and perform tested restores to prove your data can actually be recovered. A backup you've never tested isn't a backup — it's a hope. We don't operate that way."
+        "text": "Backups run every hour and are stored encrypted in off-site cloud storage that ransomware can't alter or delete, so in a recovery you lose at most about an hour of recent changes. We don't just confirm the job ran: we verify backups and perform tested restores to prove your data can actually be recovered. How quickly systems must be back up after an outage is agreed with you for your environment and written into your service agreement during onboarding. A backup you've never tested isn't a backup — it's a hope. We don't operate that way."
       }
     },
     {
@@ -306,7 +306,7 @@
       "name": "What kind of security is included?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every device is patched, monitored, and accounted for. Combined with ransomware-resistant backups and enforced updates, this closes the most common gaps attackers rely on: outdated software and unmanaged devices."
+        "text": "Concrete commitments, not labels: operating system and third-party updates applied automatically on a managed schedule, with patch compliance reported every month; endpoint detection and alerting on every device, 24/7; a device showing malware automatically cut off from the rest of your network; multi-factor sign-in and least-privilege access, with each person getting only the access they need; remote access over a private encrypted network with no exposed VPN ports; and hourly encrypted off-site backups with tested restores. Together these close the most common gaps attackers rely on: outdated software, weak access controls, and unmanaged devices."
       }
     },
     {
@@ -509,7 +509,7 @@
           <img class="hero__logo-img logo-light" src="assets/canyo-logo-black.png" alt="CANYO">
         </div>
         <div class="hero__status mono reveal">
-          <span class="pulse-dot"></span><span class="status-line">ENGINEERED IT. RELIABLE RESULTS.</span><span class="status-sep" aria-hidden="true">·</span><span class="status-line">24/7 AUTOMATED DETECTION</span><span class="status-sep" aria-hidden="true">·</span><span class="status-line">HUMAN RESPONSE WHEN JUDGMENT IS REQUIRED</span>
+          <span class="pulse-dot"></span><span class="status-line">ENGINEERED IT. RELIABLE RESULTS.</span><span class="status-sep" aria-hidden="true">·</span><span class="status-line">24/7 AGENTIC MONITORING</span><span class="status-sep" aria-hidden="true">·</span><span class="status-line">SAMUEL IS A PHONE CALL AWAY</span>
         </div>
 
         <h1 class="hero__title reveal">Engineered IT.<br><span class="accent">Reliable Results.</span></h1>
@@ -524,8 +524,8 @@
         </div>
 
         <div class="hero__stats reveal">
-          <div class="stat"><span class="stat__num mono" data-count="24" data-suffix="/7">24/7</span><span class="stat__label">Automated Detection</span></div>
-          <div class="stat"><span class="stat__num mono">&lt;<span data-count="30">30</span> min</span><span class="stat__label">Critical Response</span></div>
+          <div class="stat"><span class="stat__num mono" data-count="24" data-suffix="/7">24/7</span><span class="stat__label">Agentic Monitoring</span></div>
+          <div class="stat"><span class="stat__num mono">15–30 min</span><span class="stat__label">Critical Response</span></div>
           <div class="stat"><span class="stat__num mono" data-count="100" data-suffix="%">100%</span><span class="stat__label">Every Backup Verified</span></div>
           <div class="stat"><span class="stat__num mono"><span data-count="1">1</span></span><span class="stat__label">Flat Monthly Rate</span></div>
         </div>
@@ -569,7 +569,7 @@
           <div class="fit__aside">
             <p class="fit__aside-label mono">// NOT SURE?</p>
             <p>If you have employees, computers, cloud accounts, and a business that stops when they stop working — and you've realized "we'll call someone when the computer breaks" isn't an IT strategy — you're probably in our wheelhouse.</p>
-            <a href="#contact" class="card__link mono">FIND OUT WITH A FREE ASSESSMENT →</a>
+            <a href="#contact" class="card__link mono">SEE WHAT A FREE ASSESSMENT SHOWS YOU →</a>
           </div>
         </div>
       </div>
@@ -586,28 +586,28 @@
           <article class="card reveal">
             <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
             <h3>24/7 Monitoring &amp; Maintenance</h3>
-            <p>We watch your systems around the clock and fix routine problems automatically before your team notices them. If something needs a human decision, a technician steps in — never a black box.</p>
-            <span class="card__tag mono">AUTOMATED FIRST</span>
+            <p>Our agentic monitoring watches your systems around the clock, detects and alerts on problems, and runs automated first-line triage before your team notices. When an issue needs a human engineer, Samuel is personally a phone call away — no outsourced call center, no scripted Tier-1 runaround.</p>
+            <span class="card__tag mono">24/7 MONITORING · A PERSON YOU KNOW</span>
           </article>
 
           <article class="card reveal">
             <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><circle cx="12" cy="10" r="2.2"/><path d="M12 12.2v1.8"/></svg></div>
             <h3>Remote &amp; On-Site Support</h3>
-            <p>When something breaks, you talk to a real technician. Critical issues get a fast response, and we come on-site when the problem can't be solved remotely.</p>
-            <span class="card__tag mono">TIERED RESPONSE</span>
+            <p>When something breaks, you talk to a real engineer. Critical issues get a response within 15–30 minutes and standard requests within 3 hours, and we come on-site when the problem can't be solved remotely.</p>
+            <span class="card__tag mono">15–30 MIN CRITICAL · 3 HR STANDARD</span>
           </article>
 
           <article class="card reveal">
             <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
             <h3>Backup &amp; Recovery</h3>
-            <p>Backups run every hour, and we regularly test them to make sure your data can actually be restored. A backup that can't be recovered isn't a backup — and we don't operate on hope.</p>
+            <p>Backups run every hour and are stored encrypted in off-site cloud storage that ransomware can't alter or delete. We regularly test restores to prove your data can actually be recovered. A backup that can't be recovered isn't a backup — and we don't operate on hope.</p>
             <span class="card__tag mono">VERIFIED. RECOVERABLE. HOURLY.</span>
           </article>
 
           <article class="card reveal">
             <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
             <h3>Security &amp; Compliance</h3>
-            <p>Every device is kept updated, monitored, and tracked. Access is tightly controlled, and your security settings are documented — not stored in one person's head.</p>
+            <p>Operating system and third-party updates are applied automatically on a managed schedule. Every device runs endpoint detection that alerts around the clock, and a device showing malware is automatically cut off from the rest of your network. Access is controlled with multi-factor sign-in and least privilege, remote access runs over a private encrypted network with no exposed VPN ports, and your security settings are documented — not stored in one person's head.</p>
             <span class="card__tag mono">BASELINE — NOT UPSELL</span>
           </article>
 
@@ -645,7 +645,7 @@
             <p class="kicker mono">// COMPLIANCE-READY</p>
             <h2 class="compliance__title">Built for Regulated Industries</h2>
             <p>If your business handles sensitive client data — financial records, health information, or anything else that invites scrutiny — you need an IT partner that treats compliance as a baseline, not an upsell.</p>
-            <p>Every engagement includes documented controls, audit-ready reporting, and safeguards built around your regulatory obligations — not generic best practices. We track and evidence controls against frameworks like HIPAA, ISO 27001, and SOC 2 using dedicated governance tooling, so nothing lives in a spreadsheet.</p>
+            <p>Every engagement includes documented controls, audit-ready reporting, and safeguards built around your regulatory obligations — not generic best practices. In practice, that means scheduled automatic patching with compliance reported monthly, 24/7 endpoint detection and alerting, multi-factor and least-privilege access, hourly encrypted off-site backups with tested restores, and administrator access reviewed during onboarding. We track and evidence controls against frameworks like HIPAA, ISO 27001, and SOC 2 using dedicated governance tooling, so nothing lives in a spreadsheet.</p>
             <p style="margin-top: 14px; color: var(--text-faint); font-size: 0.9rem;">CANYO manages the technical controls and documentation within our scope; compliance itself remains a shared responsibility between the organization, its leadership, its vendors, and its regulatory obligations. CANYO is not currently SOC 2 attested — our internal operations are being built with SOC 2 and other control frameworks in mind, with evidence and control management incorporated into normal operations.</p>
             <div class="compliance__chips">
               <span class="chip mono">HIPAA</span>
@@ -667,7 +667,7 @@
         <ol class="steps">
           <li class="step reveal">
             <span class="step__num mono">01</span>
-            <div><h3>Free Assessment</h3><p>We inventory your environment — every device, every account, every risk — and document a known baseline before management begins. You receive a plain-English picture of where you stand. No cost, no obligation.</p></div>
+            <div><h3>Free Assessment</h3><p>We review your environment and you walk away with four things: a plain-English risk picture, a full inventory of what's outdated or missing, a prioritized 90-day action plan with clear costs, and a personal walkthrough with Samuel within a few business days. No cost, no obligation — and yours to keep even if you never hire CANYO.</p></div>
           </li>
           <li class="step reveal">
             <span class="step__num mono">02</span>
@@ -675,7 +675,7 @@
           </li>
           <li class="step reveal">
             <span class="step__num mono">03</span>
-            <div><h3>Manage</h3><p>Day-to-day IT becomes our job — support requests, maintenance windows, vendor wrangling, new hires. You get one number to call and a guaranteed response time.</p></div>
+            <div><h3>Manage</h3><p>Day-to-day IT becomes our job — support requests, maintenance windows, vendor wrangling, new hires. You get one number to call — and Samuel is a phone call away — with two clear response commitments: critical issues within 15–30 minutes, standard requests within 3 hours.</p></div>
           </li>
           <li class="step reveal">
             <span class="step__num mono">04</span>
@@ -839,16 +839,17 @@
       <div class="container">
         <div class="osx__card reveal">
           <div class="osx__copy">
-            <p class="kicker mono">// POWERED BY CANYOOS <span class="card__tag mono osx__soon">COMING SOON</span></p>
+            <p class="kicker mono">// IN DEVELOPMENT <span class="card__tag mono osx__soon">COMING SOON</span></p>
             <h2 class="section__title">CanyoOS.<br><span class="accent">Watch. Fix. Check. Repeat.</span></h2>
-            <p class="osx__lead">CanyoOS is the IT management system we're building in-house at CANYO. It's being designed to continuously watch each device, detect when something is off, and fix safe problems automatically — while escalating anything important to a real technician. Every action is recorded, so nothing happens without accountability.</p>
+            <p class="osx__lead">CanyoOS is CANYO's proprietary IT operations platform, currently in active development and being rolled out in stages. It's being designed to continuously watch each device, detect when something is off, and fix safe problems automatically — while escalating anything important to a real technician, with every action recorded.</p>
+            <p class="osx__lead">What you buy today is complete, working managed IT: monitoring, patching, endpoint security, encrypted backups, Microsoft 365 administration, network management, and direct support from Samuel. You are never paying for unfinished software. As each CanyoOS module is ready for production, it strengthens the service you already have.</p>
             <p class="osx__note">Automation handles repetition. Humans handle judgment.</p>
             <div class="osx__actions">
               <a href="canyo-os/" class="btn btn--primary">See How CanyoOS Works</a>
               <a href="inside-canyo/" class="btn btn--ghost">How CANYO Operates</a>
             </div>
           </div>
-          <ol class="osx__flow" aria-label="How CanyoOS works, in four plain-English steps">
+          <ol class="osx__flow" aria-label="How CanyoOS is being designed to work, in four plain-English steps">
             <li><span class="osx__num mono">01</span><div><h3>Watch</h3><p>Every device is checked continuously, all day, every day.</p></div></li>
             <li><span class="osx__num mono">02</span><div><h3>Fix</h3><p>Safe, approved problems are fixed automatically.</p></div></li>
             <li><span class="osx__num mono">03</span><div><h3>Check</h3><p>The result is verified — never assumed.</p></div></li>
@@ -982,9 +983,9 @@
             <div class="pricing__card pricing__card--included">
               <span class="pricing__badge mono">INCLUDED IN THE MANAGED SERVICE</span>
               <ul class="pricing__list">
-                <li>24/7 automated monitoring of servers, workstations &amp; cloud services — human response when judgment is required</li>
+                <li>24/7 agentic monitoring of servers, workstations &amp; cloud services — automated detection and first-line triage around the clock, with Samuel a phone call away when an engineer is needed</li>
                 <li>Proactive maintenance &amp; automated patching</li>
-                <li>Remote &amp; on-site support — 15–30 min critical, 3-hr standard</li>
+                <li>Remote &amp; on-site support — critical issues within 15–30 min, standard requests within 3 hrs</li>
                 <li>Secure remote access — work from anywhere without putting your network at risk</li>
                 <li>Ransomware-resistant, verified backups &amp; recovery</li>
                 <li>Every device patched, monitored &amp; accounted for</li>
@@ -1009,7 +1010,7 @@
 
           <p class="pricing__note">Per-user pricing scales with you — $200/user up to 10, then a $2,000 base + $150/user beyond 10. Final pricing depends on environment complexity, device count, and compliance requirements — your free assessment locks in an exact number before you commit to anything.</p>
           <p class="pricing__note" style="margin-top: 12px;">CANYO operates on annual service agreements. Managed IT works best when the environment is treated as a system to continuously improve — not as a collection of month-to-month repair requests.</p>
-          <p class="pricing__note" style="margin-top: 12px;"><strong>Cancellation:</strong> If you initiate cancellation, the remaining value of the annual agreement is due at 75%. If CANYO breaches the agreement, cancellation is free.</p>
+          <p class="pricing__note" style="margin-top: 12px;"><strong>Clear terms, agreed up front:</strong> Every engagement is governed by a written service agreement that clearly spells out the responsibilities and service expectations of both CANYO and you, along with term and exit provisions. We work those terms out together in the contract before you sign, so there are no surprises later.</p>
           <div class="about__story-card reveal" style="margin-top: 30px; text-align: left;">
             <p class="kicker mono">// WHAT YOU'RE ACTUALLY PAYING FOR</p>
             <p>You're not paying CANYO to wait for something to break. You're paying for the work that happens before you ever notice a problem: monitoring, patching, backup verification, documentation, access management, maintenance, planning, and support when something does go wrong.</p>
@@ -1075,7 +1076,7 @@
           <h3 class="faq__group reveal">Getting Started</h3>
           <details class="faq__item reveal">
             <summary>What does '24/7 monitoring' actually cover?<span class="faq__chev"></span></summary>
-            We watch servers, workstations, network, and cloud for failures, performance issues, and security red flags — and act before they become downtime. Routine problems are fixed automatically within approved boundaries; anything outside them goes straight to a human.
+            Two things, kept separate so you know what to expect. <strong>24/7 monitoring:</strong> our agentic monitoring watches your servers, workstations, network, and cloud around the clock — nights, weekends, and holidays — for failures, performance issues, and security red flags. It detects problems, alerts on them, and runs automated first-line triage, fixing routine issues within approved boundaries. <strong>24/7 support:</strong> when an issue needs a human engineer, it goes straight to Samuel — personally a phone call away, with no outsourced call center and no scripted Tier-1 runaround. Human response follows our published response times: critical issues within 15–30 minutes, standard requests within 3 hours.
           </details>
           <details class="faq__item reveal">
             <summary>How does patching work, and will it disrupt my team?<span class="faq__chev"></span></summary>
@@ -1087,7 +1088,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>What is CanyoOS?<span class="faq__chev"></span></summary>
-            CanyoOS is the IT management system we're building in-house to look after your computers. Instead of reacting to problems, it's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. <a href="canyo-os/">See how CanyoOS works →</a>
+            CanyoOS is CANYO's proprietary IT operations platform, currently in active development and being rolled out in stages. It's being designed to keep every machine running the way it should — following your rules, checking each change, and keeping a clear record of the result. It is not what you're buying today: every CANYO client gets fully operational managed IT from day one — monitoring, patching, endpoint security, encrypted backups, Microsoft 365 administration, network management, and direct support from Samuel — and benefits from CanyoOS capabilities as each module is ready for production. <a href="canyo-os/">See how CanyoOS works →</a>
           </details>
           <details class="faq__item reveal">
             <summary>Will automation make changes to my systems without asking?<span class="faq__chev"></span></summary>
@@ -1096,7 +1097,7 @@
           <h3 class="faq__group reveal">Response &amp; Support</h3>
           <details class="faq__item reveal">
             <summary>How fast do you respond when something goes wrong?<span class="faq__chev"></span></summary>
-            Response time depends on severity. <strong>Response</strong> means a technician is actively working your issue — not an automated acknowledgment.
+            Response time depends on severity, and we use the same two tiers everywhere. <strong>Response</strong> means a technician is actively working your issue — not an automated acknowledgment. Monitoring runs 24/7; these are the response commitments for when an engineer picks up your issue.
             <div class="faq__sev">
               <div class="faq__sev-row">
                 <span class="faq__sev-badge mono">CRITICAL</span>
@@ -1117,7 +1118,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>What happens if an automatic fix doesn't work?<span class="faq__chev"></span></summary>
-            If CanyoOS can't verify a fix, it stops and escalates to a human technician — never guessing or retrying blindly. You get a clear record of what was attempted and what comes next.
+            If an automatic fix can't be verified, it stops and escalates to a human technician — never guessing or retrying blindly. You get a clear record of what was attempted and what comes next.
           </details>
           <details class="faq__item reveal">
             <summary>What if CANYO misses a response-time commitment?<span class="faq__chev"></span></summary>
@@ -1126,11 +1127,11 @@
           <h3 class="faq__group reveal">Security &amp; Backups</h3>
           <details class="faq__item reveal">
             <summary>How are my backups handled — and how do I know they actually work?<span class="faq__chev"></span></summary>
-            Backups run every hour, and we don't just confirm the job ran. We verify them and perform tested restores to prove your data can actually be recovered. A backup you've never tested isn't a backup — it's a hope. We don't operate that way.
+            Backups run every hour and are stored encrypted in off-site cloud storage that ransomware can't alter or delete, so in a recovery you lose at most about an hour of recent changes. We don't just confirm the job ran: we verify backups and perform tested restores to prove your data can actually be recovered. How quickly systems must be back up after an outage is agreed with you for your environment and written into your service agreement during onboarding. A backup you've never tested isn't a backup — it's a hope. We don't operate that way.
           </details>
           <details class="faq__item reveal">
             <summary>What kind of security is included?<span class="faq__chev"></span></summary>
-            Every device is patched, monitored, and accounted for. Combined with ransomware-resistant backups and enforced updates, this closes the most common gaps attackers rely on: outdated software and unmanaged devices.
+            Concrete commitments, not labels: operating system and third-party updates applied automatically on a managed schedule, with patch compliance reported every month; endpoint detection and alerting on every device, 24/7; a device showing malware automatically cut off from the rest of your network; multi-factor sign-in and least-privilege access, with each person getting only the access they need; remote access over a private encrypted network with no exposed VPN ports; and hourly encrypted off-site backups with tested restores. Together these close the most common gaps attackers rely on: outdated software, weak access controls, and unmanaged devices.
           </details>
           <details class="faq__item reveal">
             <summary>Why doesn't CANYO use a traditional VPN?<span class="faq__chev"></span></summary>
@@ -1155,7 +1156,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>What if I need to cancel?<span class="faq__chev"></span></summary>
-            If you initiate cancellation, the remaining value of the annual agreement is due at 75%. If CANYO breaches the agreement, cancellation is free. Specific terms are in your service agreement.
+            Every engagement is governed by a written service agreement. It clearly spells out the responsibilities and service expectations of both CANYO and you, along with the term and exit provisions, and we work those terms out together in the contract before you sign.
           </details>
           <h3 class="faq__group reveal">Your Data</h3>
           <details class="faq__item reveal">
@@ -1195,7 +1196,25 @@
       <div class="container container--narrow">
         <p class="kicker mono reveal">// GET STARTED</p>
         <h2 class="section__title reveal">Get Your Free Assessment</h2>
-        <p class="section__sub reveal">Tell us about your environment and we'll come back with a clear picture of where you stand — no cost, no obligation, no sales pressure.</p>
+        <p class="section__sub reveal">Here's what you walk away with — free, no obligation, and yours to keep even if we never work together.</p>
+        <div class="assessment__grid reveal">
+          <div class="assessment__gift">
+            <h3>Security Risk Summary</h3>
+            <p>What's protected, what's exposed, and which risks actually matter to your business.</p>
+          </div>
+          <div class="assessment__gift">
+            <h3>Full IT Inventory</h3>
+            <p>Every device, license, and network piece you own, flagging what's outdated, unsupported, or missing.</p>
+          </div>
+          <div class="assessment__gift">
+            <h3>Prioritized 90-Day Action Plan</h3>
+            <p>What to fix first, what can wait, and clear cost clarity with zero surprises.</p>
+          </div>
+          <div class="assessment__gift">
+            <h3>Personal Walkthrough</h3>
+            <p>Samuel walks you through the findings within a few business days, with zero sales pressure.</p>
+          </div>
+        </div>
 
         <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/mljrvypp" method="POST">
           <div class="form-row">
