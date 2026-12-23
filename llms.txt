@@ -69,3 +69,22 @@
 - Care cycle: Watch, Spot, Check permission, Plan, Fix, Double-check, Write it down, Ask a person.
 - Reporting: Plain-English monthly summaries for business owners, backed by a recorded history that is ready if an auditor or insurer asks.
 - Learn more: https://canyo.net/canyo-os/
+
+## Site Pages
+
+- [Home](https://canyo.net/): Overview of CANYO's managed IT services, operating loop, stack, pricing, FAQ, reviews, and free assessment request
+- [Services](https://canyo.net/services/): CANYO's managed IT services (redirects to the Services section on the homepage)
+- [CanyoOS](https://canyo.net/canyo-os/): Coming soon — CANYO's in-house IT management system, explained in plain English
+- [About](https://canyo.net/about/): CANYO's founder story and approach
+- [Inside CANYO](https://canyo.net/inside-canyo/): How CANYO designs and operates its own infrastructure
+- [Blog](https://canyo.net/blog/): Build progress, field notes, and updates from CANYO
+- [Introducing CanyoOS](https://canyo.net/blog/posts/introducing-canyoos): Blog post introducing CanyoOS
+- [Stack](https://canyo.net/stack/): The technology stack CANYO uses, with the role of each tool
+- [The CANYO Machine](https://canyo.net/machine/): Interactive demo of a day in managed IT
+- [Privacy Policy](https://canyo.net/legal/privacy-policy.html): How CANYO handles website and client information
+- [Terms of Service](https://canyo.net/legal/terms-of-service.html): Terms governing use of the CANYO website and services
+
+## Engineering & GitHub
+
+- [CANYO LLC on GitHub](https://github.com/CANYO-IT): CANYO LLC's public GitHub organization, home to its engineering repositories and public tools
+- [canyo.net website source](https://github.com/CANYO-IT/canyo.net): The public source code for this website, linked from the site footers as "This website is open source"
