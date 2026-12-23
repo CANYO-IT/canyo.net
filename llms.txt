@@ -35,7 +35,7 @@ The free IT assessment has no cost and no obligation, and is useful even if a bu
 - Critical issues (server down, security incident, network outage — anything stopping the team from working): response within 15–30 minutes
 - Standard requests (software issues, account problems, non-urgent hardware, general support): response within 3 hours
 - "Response" means a technician is actively working the issue, not an automated acknowledgment. If a promised response time is missed, CANYO documents what happened and applies a service credit or other agreed remedy, as written in the service agreement.
-- What 24/7 means in practice: 24/7 agentic monitoring detects problems, alerts on them, and runs automated first-line triage around the clock, including nights, weekends, and holidays. When an issue needs a real human engineer, it is escalated to a person, and founder Samuel Glenn is personally a phone call away — no outsourced call center and no scripted Tier-1 runaround.
+- What 24/7 means in practice: 24/7 agentic monitoring detects problems, alerts on them, and runs automated first-line triage around the clock, including nights, weekends, and holidays. When an issue needs a human engineer, it goes straight to founder Samuel Glenn — personally a phone call away, with no outsourced call center and no scripted Tier-1 runaround.
 
 ## Agreements and Contract Terms
 
